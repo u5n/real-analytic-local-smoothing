@@ -1,0 +1,2941 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools}
+\usepackage[a4paper,textwidth=146mm,textheight=229mm,centering,headsep=6mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,65,91}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Haozun Huang},pdftitle={Local smoothing for the wave equation on real-analytic manifolds and sharp compression in negative curvature},
+ pdfkeywords={local smoothing, wave equation on closed manifolds, fixed real-analytic metrics, sharp smooth negative-curvature obstruction, odd dimension, Sogge's local smoothing problem, geodesic flow, nonlinear wave equations}}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\esssup}{ess\,sup}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Local smoothing on analytic manifolds]{Local smoothing for the wave equation on real-analytic manifolds and sharp compression in negative curvature}
+\author{Haozun Huang}
+\date{23 December 2026 \quad Version 1.0.0}
+\thanks{ORCID \href{https://orcid.org/0009-0001-3656-0400}{0009-0001-3656-0400}.
+\enspace\href{https://github.com/u5n}{github.com/u5n}.}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\Pe}{P_g}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DL}{\mathcal D}
+\newcommand{\ls}{\lesssim_{\!*}}
+\newcommand{\gs}{\gtrsim_{\!*}}
+\subjclass[2020]{35L05, 42B37, 58J45, 35L71}
+\keywords{Local smoothing, wave equation on closed manifolds, fixed real-analytic metrics, sharp smooth negative-curvature obstruction, odd dimension, Sogge's local smoothing problem, geodesic flow, nonlinear wave equations}
+\begin{document}
+\begin{abstract}
+For the wave equation on closed manifolds of odd dimension at least
+three, every fixed real-analytic metric gives a strict improvement
+in Sogge's local smoothing problem throughout the range where
+compression dominates focusing. In dimension three the loss at
+$p=3$ is strictly less than $1/12$ for each such metric, yet its
+supremum over strictly negatively curved analytic metrics in any
+smooth neighborhood of a closed hyperbolic metric is $1/12$. A single smooth metric of
+strictly negative curvature in that neighborhood realizes the
+compression exponent at every sufficiently high frequency.
+The gain is quantified by a finite type of the geodesic flow.
+Near saturation would force the original wave to carry substantial
+square mass near an analytic image of positive codimension.
+We exclude this by an incidence estimate with a free choice of
+direction at each initial point. The distinction persists for
+solution maps of cubic and quintic nonlinear wave equations.
+\end{abstract}
+\maketitle
+
+\section{The compression bound and its attainment}\label{intro}
+
+A wave can focus at a point for any metric. A different obstruction
+arises when rays from a set of positive volume travel together
+in a thin region for a fixed time. We ask which metrics can
+realize the full loss predicted by this second mechanism.
+
+Let $(M,g)$ be closed Riemannian of dimension $n\ge3$, $\Pe=\sqrt{-\Delta_g}$, and fix
+a real $\psi\in C^\infty_c((1/2,2))$ equal to one near one,
+$|\psi|\le1$.
+Put
+\[
+ U_N f=e^{-it\Pe}\psi(\Pe/N)f,\qquad
+ A_p(g,N,a)=\|U_N\|_{L^p(M)\to L^p([a,2a]\times M)} .
+\]
+Here and below $N\ge2$, $2\le p<\infty$. Let $s_p(g)$ be the infimum
+of $s$ such that for all sufficiently small fixed $a>0$ and every
+$\eps>0$, $A_p\le C_{a,\eps,g,p}N^{s+\eps}$. We take the data
+at $t=0$. Constants for different metrics need not agree. Write
+\[
+ d_p=\frac12-\frac1p,\quad b_p=nd_p-\frac12,\quad
+ p_0=\frac{2n}{n-1},\quad k=\lfloor(n-1)/2\rfloor .
+\]
+The two lines $b_p$ and $k d_p/2$ intersect at $p_+$, where
+\[
+ p_+=\begin{cases}
+ 2+8/(3n-3)& n\text{ odd},\\
+ 2+8/(3n-2)& n\text{ even}.
+ \end{cases}
+\]
+We call $b_p$ the focusing exponent and $k d_p/2$ the compression
+exponent. For odd $n$ the smooth upper bound is their maximum.
+
+\subsection{Fixed metrics and families}
+Write $G(x,v,t)$ for the geodesic starting at $x$ in the unit
+direction with angular coordinates $v$ in an analytic local frame.
+In finitely many enlarged coordinate boxes an integer $m\ge1$
+is admissible if, on a common short time interval,
+\[
+ |\{t:|\det(G_x+G_v A)|<\eta\}|\le C\eta^{1/m}\quad(0<\eta<1)
+\]
+uniformly in $x,v$ and every real $(n-1)\times n$ matrix $A$.
+Lemma~\ref{noether} supplies such an $m$ for each analytic metric.
+
+\begin{main}[Analytic improvement]\label{anal}
+Let $n=2l+1$ and let $g$ be real analytic. For any admissible $m$ set
+\[
+ c_n(m)=\frac{10^{-12(n+2)}}{100(n+1)^{21}(m+3)} .
+\]
+On a sufficiently short interval containing zero,
+\begin{equation}\label{strict}
+ \|U_Nf\|_{p_0}\le C_g
+ N^{(n-1)d_{p_0}/4-c_n(m)}\|f\|_{p_0}.
+\end{equation}
+In particular, for $2<p<p_+$,
+\begin{equation}\label{interpolate}
+ s_p(g)\le\frac{n-1}4 d_p-c_n(m)
+ \min\left(\frac{d_p}{d_{p_0}},
+ \frac{d_{p_+}-d_p}{d_{p_+}-d_{p_0}}\right).
+\end{equation}
+At $p_+$ one has $s_{p_+}(g)=b_{p_+}$. No sign condition on
+sectional curvature is needed.
+\end{main}
+
+In dimension three, $s_3(g)\le 1/12-c_3(m)$. A common bound on
+the type gives a common gain in exponent, with constants and
+time intervals allowed to vary.
+
+\begin{main}[Compression near a hyperbolic metric]\label{counter}
+Let $(M,g_0)$ be closed hyperbolic. Every smooth neighborhood of
+$g_0$ contains a smooth strictly negatively curved metric $g_*$ with
+\[
+ A_p(g_*,N,a)\gtrsim_{a,p,g_*}N^{kd_p/2}
+\]
+for every sufficiently small fixed $a$ and all large $N$. For odd
+$n$ this one metric satisfies
+\begin{equation}\label{smoothline}
+ s_p(g_*)=\max\{kd_p/2,b_p\}\qquad(2\le p<\infty).
+\end{equation}
+In any such neighborhood the supremum of $s_p$ over analytic
+strictly negatively curved metrics has the same value when $n$ is
+odd.
+
+For a family depending on frequency suppose $g_N$ is uniformly elliptic, bounded in
+every smooth norm, and $\|g_N-g_0\|_{C^{100(n+1)}}\le C_0 N^{-\gamma}$.
+For the next upper bound assume the cone square function estimate
+of Temur \cite[Theorem 1 and Corollary 17]{Tem} with the inputs of
+his Section 3. Writing $\Lambda=\log(4N)$, one has
+\begin{equation}\label{phasebound}
+ A_p(g_N,N,a)\lesssim N^{\max(0,b_p)}
+ \begin{cases}
+ \Lambda^{C_{n,\gamma}}&\gamma>1/2,\\
+ \exp(C(1+\log\Lambda)^2)&\gamma=1/2 .
+ \end{cases}
+\end{equation}
+For $0\le\gamma<1/2$ there exist smooth families in this class with
+$A_p\gtrsim_a N^{(1/2-\gamma)kd_p}$. Under the stated cone
+estimate the boundary for the appearance of a positive power loss
+for $2<p\le p_0$ is $1/2$. The lower bounds and the fixed-metric comparison are independent of the cone estimate.
+\end{main}
+
+For example, among strictly negatively curved analytic metrics
+in each such three-dimensional neighborhood the supremum of
+$s_3$ is $1/12$ and is unattained. In Section~\ref{metric} each
+analytic metric is fixed before the high-frequency limit.
+The lower bound for $\gamma<1/2$ uses selected smooth families
+whose amplitude varies with $N$.
+
+\subsection{From trajectories to square mass}
+Use small analytic coordinate boxes,
+with fixed larger boxes for the flow. A set has format $D\ge2$ if
+it is a Boolean combination of sign conditions on at most $D$
+polynomials of degree at most $D$. We put no restriction on their
+coefficients. Use closed parameter boxes for $G$ with analytic
+extensions across the boundaries.
+\begin{main}[Mass on sets of controlled format]\label{anti}
+Let $g$ be analytic in dimension $n\ge2$. Let $S$ have format
+$D$ in a space-time box with $0\le t\le a$ and volume
+$V=|S|\le1$. Define
+\[
+ H_S(x)=\sup_v\int_0^a\ind_S(t,G(x,v,t))\dd t .
+\]
+For an admissible $m$, and $0<\lambda\le a\le1$,
+\begin{equation}\label{geom}
+ |\{H_S>\lambda\}|
+ \le C[D\log(2/V)]^C V\lambda^{-m-1}.
+\end{equation}
+The right side is zero by continuity if $V=0$. For any integer
+$q>\max(3,m+1)$,
+\begin{equation}\label{mass}
+ \iint_S|U_N f|^2\dd t\,dV_g
+ \le C[D\log(2N)]^C(V+N^{-1/8})^{1/q}\|f\|_3^2 .
+\end{equation}
+\end{main}
+
+The supremum in \eqref{geom} is inside the norm. Thus the direction
+can change independently at every initial point. In the application
+we cannot prescribe $S$ before seeing the wave, and we need the
+constant to be independent of the coefficients of its description.
+
+\subsection{Applications and comparison bounds}
+Put $D_g=(1-\Delta_g)^{1/2}$,
+$W^{b,p}=D_g^{-b}L^p$, and take an inhomogeneous smooth spectral
+partition $\Delta_j$, $j\ge0$, with frequency $2^j$. Define
+\[
+ \|(f,g_1)\|_{\DL^{s,\alpha}}^2
+ =\sum_{j\ge0}2^{2js}(1+j)^{2\alpha}
+  (\|\Delta_j f\|_3^2+2^{-2j}\|\Delta_jg_1\|_3^2).
+\]
+In dimension three set
+\[
+ X_d=L^3_tW^{\sigma,3}_x\cap L^d_tW^{a_d,3}_x,\qquad
+ a_d=\sigma-1/3+1/d,\qquad
+ \sigma=\begin{cases}5/12&d=3,\\7/8&d=5.\end{cases}
+\]
+Let $s(d,g)$ be the infimum of $s$ for which the classical solution
+map of $u_{tt}-\Delta_g u=\pm u^d$ extends near zero as a $C^1$
+map of real data from $\DL^{s,0}$ to $X_d$ on some fixed $[0,T]$.
+\begin{main}[Regularity of the solution map]\label{nlw}
+For the infima $s(d,g)$ on the metrics of Theorem~\ref{counter} in dimension three we have
+\[
+\begin{array}{c|cc}
+ &g_0&g_*\\ \hline
+ d=3&5/12&1/2\\
+ d=5&7/8&23/24
+\end{array}
+.
+\]
+For a closed analytic three-manifold,
+$s(d,g)\le \sigma+1/12-c_3(m)$. Above the respective bounds the maps are
+locally real analytic. On $g_0$, at $s=\sigma$, $\alpha=2/3$
+suffices and $\alpha\ge1/3$ is necessary. The exponent $1/3$
+suffices on the subspace of radial data supported in a sufficiently
+small ball about a common center.
+\end{main}
+The two thresholds concern extension into $X_d$ with the prescribed
+spectral data norm. The quintic equation retains its energy scaling.
+
+\begin{main}[Even-dimensional comparison from Schippa and Wang]\label{even}
+Let $n\ge4$ be even and $g$ smooth. Then
+\begin{align}
+ s_p(g)&\le (n-2)d_p/4,\qquad 2\le p\le 2+8/(3n+2),\label{low}\\
+ s_{p_+}(g)&\le (n-2)d_{p_+}/4+
+ \frac{2}{(n+2)(3n+2)} .\label{evhigh}
+\end{align}
+The first bound is sharp over metrics in any smooth neighborhood
+of a hyperbolic metric. In dimension four \eqref{evhigh} is $2/21$,
+leaving an exponent gap of $1/42$ above the focusing bound.
+\end{main}
+
+\subsection{Relation to recent work}
+Gan, He, Li and Wu \cite[Theorem 1.3]{G} give the odd-dimensional
+smooth bound at $p_+$ and above. Interpolation with $L^2$ gives
+the compression line below $p_+$. We prove the metric version of
+their endpoint density estimate \cite[Theorem 7.1]{G} using centered
+windows and weighted incidence counts. We use Wang's transverse
+cover and interpolation \cite[Lemma 3.2 and Section 3.4]{W}.
+His Theorem 2.4 rules out extrapolation of the density bound to
+$p_0<p<p_+$ even for the Euclidean wave. In even dimensions the
+scalar bounds of Theorem~\ref{even} follow by interpolation from
+Schippa \cite[Section 9]{Sch} and Wang \cite[Theorem 2.3]{W}.
+Section~\ref{evproof} keeps the density in the ball estimate.
+
+The one-sided compression and high-order models of Minicozzi and
+Sogge \cite[(2.8)]{MS} and the perturbations of Sogge, Xi and Xu
+\cite[Theorems 5--6]{SXX} motivate Theorem~\ref{counter}. See also
+\cite[Proposition 4.1]{BHS} for the oscillatory integral connection.
+Here the localization to a spectral annulus works for every
+sufficiently short fixed observation interval on one closed manifold.
+Chen et al.\ \cite[Theorems 2.8, 2.9 and 4.6]{Chen} use analytic
+sublevel estimates and nonconcentration near algebraic sets.
+Ballesta-Yag\"ue et al.\ \cite[Theorem 1.9]{Ball} treat the passage
+from maximal estimates to oscillatory integrals for arbitrary
+signature. The reduced distance operator in \cite[(2.22)]{DGG}
+takes data on a cross section. Here the input occupies the full
+manifold, and $G(x,v,0)=x$ controls the finite type for every metric
+in the analytic class. Du's examples \cite[Theorem 2.2]{Du} for
+general curves illustrate the difficulty of fractional compression.
+
+At constant curvature the logarithm in \eqref{flat} comes from
+OpenAI \cite[Theorem 1.2 and (7.3)]{O}. Wang and Yan
+\cite[Theorems 1.2 and 3.2]{WY} transfer Euclidean estimates to the
+shifted wave on hyperbolic space under their Hypothesis~1.1.
+We retain the frequency logarithm for the unshifted wave on a
+closed quotient. Temur's additional cone estimate enters at
+\eqref{angular} for varying metrics. For earlier applications of
+local smoothing to nonlinear waves on surfaces see
+\cite[Theorem 6.3 and Proposition 6.5]{LRSY}.
+
+\subsection{Proof architecture}
+A large norm need not have a level set of low polynomial complexity.
+Instead Proposition~\ref{nested} retains the mass of the original
+wave on an outer family of cubes. Inside it, successive selections
+leave enough directions to escape each prescribed plane.
+Section~\ref{motion} fixes auxiliary geodesics and varies $l+2$
+times. A single polynomial approximation of the resulting map
+covers many distinct outer cubes. Summing \eqref{realmass} on
+them gives \eqref{contr}, which contradicts Theorem~\ref{anti}.
+
+\section{Local coordinates and the focusing test}\label{param}
+Set $h=N^{-1}$. We keep the initial phase fixed to preserve
+the input norm. On finitely many nested coordinate patches the
+functional calculus of $-h^2\Delta_g$ gives order-zero symbols for
+the displacement and for $h$ times the velocity of $U_N f$.
+The scalar functions are $\psi(\sqrt z)$ and
+$-i\sqrt z\,\psi(\sqrt z)$, extended by zero across the origin.
+Both symbols have compact frequency support away from zero up
+to any prescribed order of the expansion. See \cite[Chapter 14]{Zw}.
+In particular a smooth enlarged spectral projection has kernel
+bounded by
+\begin{equation}\label{kernel}
+ C_L h^{-n}(1+d_g(x,y)/h)^{-L}
+\end{equation}
+with a further factor $h^{-1}$ per derivative. This follows in a
+chart by integration by parts in the frequency variable. The
+smoothing remainder has the same bounds by increasing the order.
+
+A local term of the propagator is a sum over the two sheets of
+\begin{equation}\label{fio}
+ (2\pi h)^{-n}\iint e^{i(\phi(t,x,\xi)-y\cdot\xi)/h}
+        a(t,x,\xi;h) f(y)\dd y\dd\xi .
+\end{equation}
+Here $\phi(0,x,\xi)=x\cdot\xi$,
+$\phi_t=\pm|d_x\phi|_g$, and $\det\phi_{x\xi}\ne0$.
+Indeed the equations for the Hamilton flow are smooth on a
+slightly larger annulus. Inverting its spatial projection for
+small time solves the eikonal equation and gives the mixed rank.
+The two initial amplitudes are determined by a matrix with rows
+$(1,1)$ and $(i|\xi|_g,-i|\xi|_g)$. At each successive order the
+same matrix gives initial values for transport along the rays.
+The transport operator is
+\[
+ 2\phi_t\partial_t-2\la d_x\phi,d_x\cdot\ra_g+
+       (\partial_t^2-\Delta_g)\phi .
+\]
+The source at the next step is $i(\partial_t^2-\Delta_g)$ applied
+to the preceding amplitude, with sign fixed by the phase convention.
+The spatial support stays in the larger patch. After order $J$
+the residual kernel has spatial $C^j$ norm $O(h^{J-n-j})$.
+The energy bound for the forced wave, with fixed $j>n/2$, followed
+by Sobolev embedding, makes the operator error $O(h^L)$ from
+$L^1$ to $L^\infty$ for any fixed $L$ on increasing $J$.
+These estimates are uniform on smoothly bounded elliptic families.
+
+\begin{lem}[Focusing]\label{focus}
+For every smooth metric $s_p(g)\ge\max(0,b_p)$.
+\end{lem}
+\begin{proof}
+For the nonnegative bound use an eigenfunction and take $N$ equal
+to its eigenfrequency. For the other bound take $a<t_0<2a$ and
+use data $e^{it_0\Pe}\overline\psi(\Pe/N)\delta_{x_0}$.
+The diagonal kernel asymptotics give $L^2$ norm $O(N^{n/2})$.
+For fixed nonzero $t_0$ the $L^\infty$ norm is
+$O_a(N^{(n+1)/2})$. In fact write $\xi=\rho(\eta,1)$ in
+\eqref{fio}. After removal of its linear part the angular Hessian
+is, up to sign, $t_0$ times that of an elliptic norm restricted
+to $(\eta,1)$, with $O(t_0^2)$ error. Stationary phase in $n-1$
+variables gives the claim. Interpolation bounds the input by
+$C_aN^{(n+1)/2-1/p}$. At $(t_0,x_0)$ the output is a positive
+diagonal kernel of size at least $cN^n$. Its first derivatives are
+$O(N^{n+1})$. A ball of radius $c'/N$ in space-time therefore gives
+an output lower bound $c''N^{n-(n+1)/p}$. Taking the ratio proves
+the lemma.
+\end{proof}
+
+\section{A finite type for arbitrary initial directions}\label{geometric}
+
+Differentiating $G(x,v(x),t)$ at $Dv=A$ gives the Jacobian
+\[
+ J_A(t)=\det\big(G_x(x,v,t)+G_v(x,v,t)A\big).
+\]
+The identity $G(x,v,0)=x$ gives $J_A(0)=1$ even for arbitrarily
+large $A\in\R^{(n-1)\times n}$.
+
+\begin{defn}\label{type}
+An integer $m\ge1$ is admissible on a fixed system of enlarged
+boxes and a time interval if, uniformly in $x,v,A$,
+\begin{equation}\label{sublevel}
+ |\{t:|J_A(t)|<\eta\}|\le C\eta^{1/m}\qquad(0<\eta<1).
+\end{equation}
+Take the maximum over the finitely many boxes and sheets. The
+constant may depend on the metric and on the system of boxes.
+\end{defn}
+
+\begin{lem}\label{noether}
+Every fixed analytic metric admits a finite type on sufficiently
+short intervals.
+\end{lem}
+\begin{proof}
+Expand the determinant as a linear combination of finitely many
+analytic functions $c_\nu(x,v,t)$ with coefficients given by minors
+of $A$, including the constant minor. Normalize a general coefficient
+vector $b$ to lie on the unit sphere. Include also parameters for
+which $F=\sum b_\nu c_\nu$ vanishes identically in time.
+At each point of the compact parameter and time set, the ideals
+of real analytic germs generated by the successive initial
+segments of $F,\partial_tF,\ldots$ stabilize by Noetherianity.
+Thus $F^{(j)}$ is an analytic linear combination of its lower
+derivatives on a neighborhood, also at a parameter giving the
+zero function. Cover by finitely many smaller neighborhoods with
+compact closures there. Differentiate each relation to a common
+order $J$. Boundedness of the resulting coefficients gives
+\[
+ |F^{(J)}|\le C\sum_{i<J}|F^{(i)}|.
+\]
+The norm of $Z=(F,\ldots,F^{(J-1)})$ at every time is comparable
+to its supremum by the two directions of Gronwall's inequality.
+This argument survives rescaling the coefficients by any scalar.
+
+For a nonzero member normalize $\sup |Z|=1$. On each of boundedly
+many short intervals some derivative of order $i<J$ has modulus
+bounded below, by the uniform upper bound for the next derivative.
+If a sublevel set there has length $b_0>0$ and $i>0$, select
+$i+1$ of its points at mutual distance at least $b_0/(3i+3)$.
+Their divided difference is at most $C_i\eta b_0^{-i}$ in modulus
+and equals the $i$th derivative at an intermediate point divided by
+$i!$. For $i=0$ the small sublevel set is empty. Finally
+$J_A(0)=1$, so the normalization of $Z$ can only decrease the
+threshold. This proves \eqref{sublevel} with $m=\max(1,J-1)$.
+\end{proof}
+
+One cannot take $m<n-1$ even locally. At a fixed point and a
+small interior time $t_0>0$, $B=G_x^{-1}G_v$ has rank $n-1$,
+since $G_v=t_0\,\partial_v\dot G(0)+O(t_0^2)$. Choose $-A$
+a left inverse of $B$. Then $I+BA$ has rank one, so multilinearity
+gives $J_A(t)=O(|t-t_0|^{n-1})$. This forces the asserted bound
+on $m$ by \eqref{sublevel}.
+
+\subsection{Selection and multiplicity}
+We recall four consequences of real algebraic decomposition in a
+fixed number of variables \cite{BPR}. If the input has $L^{O(1)}$
+polynomials of degree $L^{O(1)}$, the bounds below are $L^{O(1)}$.
+One can use a sign-invariant cylindrical decomposition, projecting
+coefficients and subresultants and then lifting the ordered real
+roots. The number of elimination steps is fixed. A Boolean
+description using an arbitrary subset of sign patterns can first
+be reduced to the realized cells of this decomposition.
+
+First, projections and quantifiers in a fixed number of additional
+variables preserve these bounds. The number of components of a
+one-dimensional fiber has the same bound. Second, a bounded
+nonempty fiber admits a semialgebraic selection of this complexity.
+In a one-dimensional projection take the left endpoint of the
+first component if available, and otherwise an interior midpoint.
+Repeat in the remaining coordinates. The selection is $C^1$ on
+open pieces of full measure in the interior of the projected set.
+The derivative graph can also be described by quantified difference
+quotients.
+
+Third, for a bounded selection $v(x)$ on those pieces $U$, one has
+\begin{equation}\label{variation}
+ \int_U |Dv|\le C L^C .
+\end{equation}
+Indeed, intersect the sign sets of each partial derivative with
+lines parallel to its coordinate axis. Each line splits into at
+most $CL^C$ intervals. On each interval of constant sign the
+variation is at most twice the value bound. Summing and using
+Fubini proves \eqref{variation}. Jumps across pieces are excluded.
+Regular inverse images of a map between two spaces of the same
+dimension are isolated in the open pieces. The fiber component
+bound therefore controls their total multiplicity.
+
+Finally, denote coordinatewise enlargement by $b$ by $S^{+b}$.
+For $0<b<1$,
+\begin{equation}\label{thick}
+ |S^{+b}|\le |S|+C D^C b .
+\end{equation}
+Enlarge one coordinate at a time. Each interval or point in the
+fiber contributes at most $2b$ of new length, and the intermediate
+formats are polynomial in $D$.
+
+\begin{proof}[Proof of \eqref{geom}]
+For $V\ge\lambda$ use boundedness of the initial box. For
+$0<V<\lambda$ choose $b=cVD^{-C_1}$ so that
+$|S^{+b}|\le2V$. Approximate $G$ in $C^1$ on a fixed subdivision
+by polynomials $P$ with error $\delta_0=(c' V/D)^B\le b$. Analytic
+extension to slightly larger boxes gives degree
+$O_g(B\log(2D/(c'V)))$. We can split the time interval a fixed
+number of times, keeping at least a fixed proportion of the
+occupation time on one piece. Estimate \eqref{sublevel} is still
+used on the original interval.
+
+Put $L=D(1+B)\log(2D/(c'V))$. Whenever a ray spends more than
+$\lambda$ time in $S$, the polynomial ray stays in $S^{+b}$ for
+an interval of length $\ell=c_2\lambda L^{-C_2}$, since its time
+set has at most $CL^{C_2}$ components. On the projected set $E$
+defined by
+\[
+ \exists v,\tau\quad
+ \forall t\in(\tau,\tau+\ell),\qquad (t,P(x,v,t))\in S^{+b}
+\]
+with all variables in their boxes and the test interval contained
+in the chosen time piece, select $v(x),\tau(x)$. Discard the
+exceptional lower-dimensional pieces. By \eqref{variation} we
+can remove a set of measure at most $V$ and impose
+$|Dv|\le CL^{C_3}/V$. On the retained parts of the open pieces
+the chain rule and multilinearity give
+\[
+ |\det D_x[P(x,v(x),t)]-J_{Dv(x)}(t)|
+ \le C\delta_0(1+|Dv|)^n.
+\]
+Choose $\eta=c_3\ell^m$ so that the exceptional times in
+\eqref{sublevel} have length at most $\ell/2$. The right side of
+the last display is at most $\eta/2$ provided
+\[
+ C(c' V/D)^B L^{nC_3+mC_2}\le c_4 V^{n+m}.
+\]
+All complexity exponents were independent of $B,c'$. Thus first
+take $B$ large and then $c'$ small, using $\lambda>V$.
+
+At each retained point the selected polynomial map has determinant
+of modulus at least $\eta/2$ during at least $\ell/2$ units of the
+selected interval. Apply the area formula at each fixed time to
+the regular part of this map. This is legitimate by exhausting the
+open pieces by countably many Lipschitz pieces and disjointifying.
+The multiplicity bound and time integration give
+\[
+ (|E|-V)\ell\eta/4\le C L^C|S^{+b}|\le 2C L^C V.
+\]
+Substitution proves the claim after summation over the fixed
+subdivision. For a null set use an arbitrary positive upper bound
+for $V$ in the proof and let it decrease to zero.
+\end{proof}
+
+For $q>m+1$, integration of distribution functions gives
+\begin{equation}\label{stronggeom}
+ \|H_S\|_q\le C_q[D\log(2/V)]^{C_q}V^{1/q}.
+\end{equation}
+For the purpose of measurability one may take the outer measure
+in the selection proof. The ray integral is Borel in $(x,v)$ and
+the projected strict superlevel sets are universally measurable.
+If each ray is translated in space by $w$ and averaged against
+a fixed probability measure in $w$, the same estimate follows by
+taking the supremum inside the average and using Minkowski.
+For a single fixed globally subanalytic family of sets, one may
+instead select directly for the analytic map. Definable choice,
+cell decomposition and uniform finiteness in the restricted analytic
+structure give bounded multiplicity and interval count. There is
+then no polynomial approximation or derivative truncation, and
+the bracket in \eqref{geom} can be omitted.
+
+\subsection{From trajectories to the true wave}
+We give the details needed for a family of sets depending on $h$.
+Put $b_1=h^{1/8}$. Smooth the indicator of $S^{+2b_1}$ with a
+probability kernel supported at radius $b_1$, obtaining a function
+$B$ equal to one on $S$, supported in $S^{+3b_1}$, with derivatives
+of order $j$ bounded by $C_j b_1^{-j}$. Write $\Phi_t$ for the
+Hamilton flow and $\pi$ for base projection. Put
+\begin{align*}
+ a_0(x,\xi)&=|\psi(|\xi|_g)|^2\int_0^a B(t,\pi\Phi_t(x,\xi))\dd t,\\
+ Q(x)&=\sup_v\int_0^a B(t,G(x,v,t))\dd t .
+\end{align*}
+Then $0\le a_0\le Q$, and $Q$ is Lipschitz with constant at most
+$C b_1^{-1}$ by using a common local frame for directions. Smoothing
+$Q$ at scale $b_1^2$ and adding $Cb_1$ gives a majorant $Q_+$
+within $O(b_1)$ of $Q$, with derivative bounds $C_j h^{-j/4}$.
+
+Work on half-densities and use local Weyl quantizations
+patched by cutoffs whose squares sum to one. Pure position symbols
+then act by multiplication. For symbols with the latter derivative
+bounds, composition has leading error $O_{2\to2}(h^{1/2})$, and
+a nonnegative real symbol is bounded below after quantization by
+$-Ch^{1/2}$. These forms of the symbolic calculus and sharp
+G\r{a}rding inequality follow by scaling both position and frequency
+by $h^{1/4}$, with effective parameter $h^{1/2}$, in
+\cite[Chapters 4, 9 and 11]{Zw}.
+
+Between spectral cutoffs replace $h\Pe$ by $\rho(h\Pe)$, where
+$\rho$ is compactly supported away from zero and equals the identity
+near $\supp\psi$. This replacement is exact. Its principal symbol
+is $\rho(|\xi|_g)$, with fixed smooth correction symbols. Compose
+the two spectral multipliers with $B(t)$ and transport the principal
+symbol for times $0\le s\le t$. The derivative bounds persist. In
+the commutator divided by $h/i$ the second-order error costs at most
+$h h^{-2/4}$ since only the transported factor varies at small
+scale. The subprincipal error is $O(h^{1-1/4})$. Integrating the
+commutator along the unitary group gives
+\begin{align*}
+ \iint_S |U_N f|^2
+ &\le \la {\rm Op}_h(a_0)f,f\ra+O(h^{1/2})\|f\|_2^2\\
+ &\le \int Q|f|^2\dd V_g + O(b_1)\|f\|_2^2 .
+\end{align*}
+For a localized term in \eqref{fio} one can insert initial
+order-zero cutoffs and a smooth amplitude. Composition with its
+adjoint gives the same ray integral with a bounded weight inside
+it, accounting for amplitude and changes of density. Compose
+at each time with the inverse propagator on that sheet. The graph
+becomes the diagonal and stationary phase gives an order-zero
+input operator with uniform fixed-time symbol bounds. Its
+principal symbol enters the quadratic form by its squared modulus.
+The extra compositions cost $O(h^{1/2})$ by the same calculus.
+A reversed sheet or a negative time interval uses the reversed
+initial directions, already included in the supremum. Thus the
+same majorant applies with a constant.
+
+Now $Q\le H_{S^{+3b_1}}$. Use \eqref{thick} and
+\eqref{stronggeom} with a volume upper bound $V+CD^C b_1$,
+using unitarity if it exceeds a fixed constant. On a bounded patch
+$L^q\subset L^3$. H\"older's inequality with $|f|^2$ proves
+\eqref{mass} and finishes Theorem~\ref{anti}.
+
+\section{Packets and two changes of scale}\label{wavepackets}
+
+In Sections~\ref{wavepackets}--\ref{motion} we take $n$ odd.
+We write $p=p_0$, $q=2(n+1)/(n-1)$ and
+\begin{equation}\label{params}
+\begin{split}
+ \kappa&=\frac{10^{-12(n+2)}}{(n+1)^{20}(m+3)},\quad
+ K\asymp N^\kappa,\quad c=\kappa/(100(n+1)),\\
+ \eta&=10^4(n+1)^3\kappa,\qquad
+ \zeta=10^6(n+1)^4\kappa,\qquad h_*=l+2.
+\end{split}
+\end{equation}
+The dyadic angular parameter is $K$. Along our sequence
+$N\to\infty$, $\ls$ allows $N^{o(1)}$, hence no fixed power of $K$.
+
+\subsection{A normalization with bounded input}
+Suppose \eqref{strict} fails. First replace the data by a spectral
+enlargement equal to one on the relevant annulus. By
+\eqref{kernel} its supremum is at most $CN^{n/p}$ times the
+original norm. Discard heights below $N^{-10(n+1)}$ times that
+norm using the $O(N^{n/2})$ bound from $L^2$ to $L^\infty$.
+There are $O(\log N)$ dyadic height ranges left. The triangle
+inequality and H\"older in the finite sum select one range
+retaining the lower bound up to a logarithm. Divide by its upper
+height. Thus $|f|\le1$, $|\supp f|=v\lesssim1$, $\|f\|_2^2\le v$.
+We can suppose $v\ge N^{-100(n+1)^2}$, since otherwise the same
+$L^2$ bound is smaller than the required lower bound times $v^{1/p}$.
+
+Take one initial and output chart and one sheet retaining the
+estimate. By conjugation we may work at nonnegative times.
+Write $u$ for this localized term on the bounded height layer,
+before rephasing. Its symbol costs at each required fixed order
+are $N^{o(1)}$ by the choices below. Use a ball in scaled coordinates,
+writing $U$ for this same output at unit frequency on the ball
+$B_R$ and $F$ for its input. In the notation of \cite[Sections 3--4]{G}
+the large parameter is $\lambda=N^{1+o(1)}$ and $R=N^{1-o(1)}$.
+One such ball satisfies
+\begin{equation}\label{near}
+ \int_{B_R}|U|^p\gs N^{-pc}\HH,\quad
+ \HH=R^{n+1+1/4}v,\qquad E^2=\|F\|_2^2\ls R^nv .
+\end{equation}
+Indeed $p(n-1)d_p/4=1/4$, and only $N^{o(1)}$ balls are needed.
+Below we show that the wave packet density of $F$ on this ball is
+$\ls1$, including when the ball is off center.
+
+Here is the choice of constants in this normalization. For fixed
+small $\epsilon_i\downarrow0$ make the auxiliary choices of
+Section~\ref{direct}, with inflation $\delta_i$ and sufficiently
+many derivatives. Use an initial linear change of frame and a dual
+frequency change. At time zero the spatial gradient is linear in
+frequency. At small time its nonlinear derivatives are $O(t)$.
+At the central frequency shear off the linear part of the
+Hamiltonian and normalize its transverse Hessian by a linear
+change. Shrinking the angular patch gives the small perturbations
+of the rank and curvature conditions of \cite[Section 3.2]{G}.
+On further output patches write $z=z_c+rZ$, subtract the phase
+at $z_c$ and divide the difference by $r$. A derivative of order
+$j\ge2$ in $Z$ gains $r^{j-1}$. This gives the required finite
+higher derivative conditions and a fixed margin of support. The
+subtracted phase is retained in the Fourier data. The size $r$
+can depend on $i$. Uniformity of the original time interval is
+obtained by fixing the smallness of the low-order conditions
+first and using the smaller patches for the higher orders.
+Take $R$ comparable to $\lambda^{1-2\epsilon_i}$. Finally take
+$N$ so large on the failing sequence that the total of the fixed
+costs at stage $i$ is at most $N^{\epsilon_i}$. Packet tails may
+be taken of any fixed inverse power needed below. This order of
+choices leaves $\kappa$ fixed.
+
+\subsection{Density for selected packets}
+We spell out the packet convention. Rephase at the ball center
+$z_0$ by the factor $e^{i\phi^\lambda(z_0,\xi)}$, where
+$\phi^\lambda(z,\xi)=\lambda\phi(z/\lambda,\xi)$. Use a smooth
+partition at $R^{-1/2}$-separated slopes up to fixed factors,
+with uniformly bounded derivatives in the cap coordinates below.
+In the coordinates dual to each cap, localize to translated boxes of
+dimensions $1,\sqrt R,\ldots,\sqrt R$. A nonnegative Schwartz
+partition can be obtained by taking the squared modulus of the
+inverse transform of a bump with small frequency support about
+\emph{zero}, normalizing its integral and summing integer translates
+in the unit box coordinates. Poisson summation gives the partition
+identity. In the notation following (3.9) of \cite{G} the support
+box for the Fourier transform of the spatial window must be
+centered at zero. Indeed its value there is the integral of the
+window. We use a small centered copy of the cap box, so that the
+\emph{product} has Fourier support in a fixed enlargement of the
+original cap. For example take a sector centered at slope $\sigma$
+with $1/2\le\xi_n\le2$ and $|\sqrt R(\xi'-\sigma\xi_n)|_\infty
+\le1/32$. In the coordinates $(\sqrt R(\xi'-\sigma\xi_n),\xi_n)$
+take the generating bump in the cube of radius $1/256$.
+Autocorrelation doubles this radius, so the new slope differs
+from $\sigma$ by at most
+$R^{-1/2}(1/32+1/128)/(1/2-1/128)<3R^{-1/2}/32$
+in each coordinate. Allow fixed margins at the edges of the
+annulus and use these boxes up to fixed factors throughout.
+Undo the central rephasing.
+Let $T$ denote a label, $T^\flat$ its base box, $F_T$ its input
+and $U_T$ its output.
+The packet is negligible off the corresponding curved plate
+inflated by $R^{O(\delta_i)}$, by integration by parts in the
+rescaled frequency box. Its central curve solves
+\[
+ \partial_\xi\phi^\lambda(z,\xi_T)
+ -\partial_\xi\phi^\lambda(z_0,\xi_T)=v_T ,
+\]
+where $v_T$ is the center of $T^\flat$. This is a geodesic in the
+original space-time coordinates. Use the entire lattice in the base variables.
+A finite sum of band-limited Schwartz windows cannot equal one on
+a ball, by real analyticity and decay. We truncate only after
+localizing the output.
+
+For $R^{-1/2}\le s\le1$ and a slope cube $\tau$ of radius $s$
+centered at $\sigma$, test the labels over $\tau$ with base
+boxes in a translate $V$ of $|v'|_\infty\le Rs$,
+$|v_n+\sigma\cdot v'|\le Rs^2$.
+The density $W$ is the supremum of
+\begin{equation}\label{density}
+ \left(|V|^{-1}\sum_{\theta_T\subset\tau,\ T^\flat\subset V}
+                   \|F_T\|_2^2\right)^{1/2}.
+\end{equation}
+Here angular containment concerns slopes. We allow fixed
+enlargements, in particular the whole box of any single label.
+Indeed at scale $s$ a change of slope $O(s)$ shears length $Rs$
+by $O(Rs^2)$. Enlarge $s$ by a constant or use comparable adjacent
+tests, counting individual boxes at the smallest scale. This
+is the normalization of \cite[Definition 4.1]{G}.
+
+\smallskip\noindent
+\emph{Tails relative to the density.}
+Let $g_\theta$ be the cap input after rephasing and $\eta_j$ the
+windows in that frame. Uniform Schwartz decay and the partition
+identity give $\sum_j\eta_j^2\ge c>0$ pointwise. Indeed a fixed
+number of nearest windows have sum at least $1/2$. Testing
+single labels and integrating on any lattice box $D$ therefore gives
+\[
+ \|g_\theta\|_{L^2(D)}\lesssim R^{(n-1)/4}W .
+\]
+Consequently $\|\eta_j g_\theta\|_{L^2(D)}$ has the same bound
+times $C_A(1+\dist_{\rm box}(D,j))^{-A}$ for every $A$, with
+distance measured in unit box coordinates. The output kernel in
+these coordinates satisfies the same decay about the translated
+gradient, with factor $O(R^{-(n-1)/2})$ by the cap volume.
+Indeed after subtracting the linear term all derivatives of the
+phase remainder on the fine frequency box are bounded, by
+homogeneity and the $O(R)$ bound on frequency derivatives of
+the increment. Summation over $D$ gives arbitrarily rapid decay
+away from the inflated plate, measured against $W$. In particular
+bounded radii give a pointwise bound $C W$ on the ball.
+
+There are $O(R^n)$ labels with centers in a large $CR$ base
+ball, by the direction count and the base grid spacings. Omit
+the rest by summing the preceding decay. Discard also inactive
+plates and labels of norm less than $R^{-B}W$. Each omitted small
+label contributes at most $C R^{-B}W$ pointwise by Cauchy--Schwarz.
+Choose $B$ large enough for this \emph{initial} error, before
+any division by weights. On the retained family, Schwartz errors
+can then be taken of any required order by increasing the decay
+orders after $B$. We denote a bound $C_A R^{-A}$ of this kind
+by $\mathcal E_A$. A nonzero retained weight in \eqref{weights}
+is at least $R^{-\Lambda}W^2$, $\Lambda=2B+(n-1)/2$.
+Thus polynomial summations and inverse weights after normalization
+can be paid for in the choice of $A$. We use $W\lesssim\|F\|_2$
+by the forward square sum bound, and often normalize $W=1$.
+If $W=0$ the partition identity gives zero input.
+
+\begin{lem}\label{selection}
+The density of the input in \eqref{near} is $\ls1$. For a subset of retained
+labels $\mathcal I$ write $E_{\mathcal I}^2=\sum_{\mathcal I}\|F_T\|_2^2$.
+The synthesized input has squared norm $\ls E_{\mathcal I}^2$,
+and its density after analysis at the same scale is
+$\ls W(F,B_R)$.
+\end{lem}
+\begin{proof}
+For the first assertion cut the original bounded input to a
+translate of the testing box enlarged by
+$R^{C\delta_i}(1+C_iN/R)$. The translation removes the frequency
+gradient of the central phase, including the phase subtracted in
+normalization, evaluated at the center of $\tau$. Across the cap
+this gradient varies transversely by $O(C_i Ns)$ and longitudinally
+by $O(C_i Ns^2)$. The second estimate follows by differentiating
+Euler's identity for a homogeneous phase. On a fine cap the
+nonlinear remainder in unit frequency coordinates has derivatives
+of fixed order $O_j(C_iN/R)$ after subtracting the linear term.
+Thus the part outside the enlarged box is negligible by integration
+by parts, with the order chosen after $\delta_i$. On the box
+Plancherel and bounded overlap give an upper bound by its volume
+times the original squared supremum. Division by $|V|$ proves
+the assertion. In particular no supremum bound is assumed for
+a general rephased input.
+
+For synthesis, use bounded frequency overlap, and within a cap
+retain the $R^{\delta_i}$ dilates of its base boxes. Their point
+multiplicity is $O(R^{n\delta_i})$. The discarded tails are
+controlled by the preceding box estimate and the norm cutoff.
+Write $\mathcal A_U$ for analysis at the label $U$. In
+$\mathcal A_U F_T$ the caps must be neighbors. The change between
+the two unit box frames is bounded, since the angular difference
+is $O(R^{-1/2})$. Outside distance $R^{2\delta_i}$ in that frame,
+cutting the original box at $R^{\delta_i}$ and using decay of the
+new projection kernel gives an arbitrarily small tail. The remaining
+matrix has $O(R^{2n\delta_i})$ entries in each row and column and
+uniformly bounded individual operator norms.
+
+For any test in \eqref{density}, all contributing old labels are
+in a bounded angular enlargement and an $R^{O(\delta_i)}$ spatial
+enlargement. The shear costs at most $Rs R^{-1/2}\le Rs^2$ in the
+short direction. Cover by $R^{O(\delta_i)}$ comparable tests, using
+individual boxes at the smallest scale. Row and column summation
+proves the comparison. Literal monotonicity applies only to the
+sum over original labels in \eqref{density}. The comparison just
+proved is what allows the use of a theorem on a new input.
+\end{proof}
+
+\subsection{Selected inputs and a local quadratic estimate}
+For a subfamily $\cT$ let $U_{\cT}=\sum_{T\in\cT} U_T$ and give a
+label weight $\omega_T=R^{-(n-1)/2}\|F_T\|_2^2$. Then
+\begin{equation}\label{weights}
+ \omega_T\ls1,\quad \sum_T\omega_T\ls R^{(n+1)/2}v .
+\end{equation}
+The first estimate follows by testing a single plate, the second
+by Plancherel. All integrals here are in rescaled variables.
+
+\begin{prop}[Metric cone endpoint]\label{metricendpoint}
+For each small $\epsilon>0$ and normalized
+metric chart operator $\mathcal F^\lambda$ as above, uniformly on
+its angular rescalings, one has for $1\le R\le\lambda^{1-\epsilon}$
+and annular inputs in the patch
+\begin{equation}\label{densityinput}
+ \int_{B_R}|\mathcal F^\lambda G_0|^{p_+}
+ \le C_\epsilon R^{4/3+\epsilon}
+           \|G_0\|_2^2 W(G_0,B_R)^{p_+-2}.
+\end{equation}
+The density uses the centered windows in \eqref{density}.
+The constant depends on the fixed chart and amplitude bounds.
+\end{prop}
+After taking powers and reducing the loss, the exponents are
+those of \cite[Theorem 7.1]{G}. See Section~\ref{direct} for the proof. At fixed radius the square
+sum bound makes the density Lipschitz in $L^2$, so smooth
+approximation suffices.
+
+Equation \eqref{densityinput} implies the
+smooth estimate at $p_+$. Repeat the height decomposition and
+cover in \eqref{near} at this exponent. After division by the
+upper height the input has density $\ls1$ and squared norm
+$\ls R^n v$. Returning to original variables divides the integral
+by $N^{n+1+o(1)}$, giving $N^{1/3+o(1)} v$. Restoring heights
+and summing costs only logarithms. Thus $s_{p_+}\le 1/(3p_+)=
+b_{p_+}$, with no analyticity requirement.
+
+For the normalization at $p_0$ we record
+\begin{align}
+ \int_{B_R}|U_{\cT}|^{p_+}&\ls R^{4/3}E_\cT^2,\label{endpoint}\\
+\int_{B_R}|U_{\cT}|^2&\ls R E_\cT^2,\quad
+ \int_Q|U_{\cT}|^2\ls\sqrt R\!\sum_{T\in\cT:\,T\sim Q}\!\|F_T\|_2^2
+ +\mathcal E_A W^2 .
+ \label{local2}
+\end{align}
+A zero incidence count gives only a tail estimate. With positive
+incidence the cutoff absorbs this error and its counterpart
+in \eqref{refined} after taking $A$ sufficiently large.
+Here $Q$ has side $\sqrt R$ and $T\sim Q$ means incidence after
+a fixed enlargement and packet inflation. Equation \eqref{endpoint}
+is \eqref{densityinput} with Lemma~\ref{selection}, since
+$(n-1)(p_+/2-1)=4/3$. The other bounds are the fixed-time
+$L^2$ theorem for a mixed nondegenerate phase and localization
+to active labels, as in \cite[Lemma 3.18]{G}. For example, the
+fixed-time bound follows by integrating in space in the Gram
+kernel, after cutting to patches on which the mixed derivative
+is close to a fixed invertible matrix. The kernel is bounded by
+$C_L\lambda^n(1+\lambda|\xi-\xi'|)^{-L}$. On balls meeting
+the boundary of $B_R$ we first allow a fixed enlargement in this
+and the subsequent estimates. It lies within the normalized chart
+and the parameter margin because $R\asymp\lambda^{1-2\epsilon_i}$.
+
+For an arbitrary retained subcollection, let $\mu$ bound the
+total incident weight on each fine ball of a union $Y$. Then
+\begin{equation}\label{refined}
+ \int_Y|U_{\cT}|^q\ls \mu^{2/(n-1)}R E_\cT^2+\mathcal E_A W^q .
+\end{equation}
+The fine radius and the incident plate enlargement are subpowers
+fixed below. We prove this variant of \cite[Theorem A.3]{G} by
+keeping the weight inside the decoupling argument.
+
+\subsection{Angular rescaling}
+Assign each label once to a global cap $\tau$ of width $K^{-1}$.
+For a subfamily in such a cap,
+\begin{equation}\label{cap}
+ \int_{B_R}|U_{\cT,\tau}|^{p_+}
+ \ls K^2(R/K^2)^{4/3}E_{\cT,\tau}^2.
+\end{equation}
+Put $S=R/K^2$ and $\lambda'=\lambda/K^2$. For slope $\omega$ let
+\[
+ M\eta=(\eta'/K+\omega\eta_n,\eta_n),\quad
+ P(z,\xi)=\phi^\lambda(z,\xi)-\phi^\lambda(z_0,\xi).
+\]
+Use $u=\partial_\xi P(z,(\omega,1))$ and $t$ as coordinates. Mixed
+rank makes this change uniformly invertible on the chart. Set
+\[
+ Y_x=M^tu=(u'/K,u_n+\omega\cdot u'),\qquad Y_t=(t-t_0)/K^2.
+\]
+The longitudinal shear is essential. For $\sigma=\omega+\sigma'/K$
+and any vector $v$, writing $w=M^tv$ gives
+\[
+ w_n+\sigma'\cdot w'=v_n+\sigma\cdot v',\qquad w'=v'/K.
+\]
+A parent test of width $s\le K^{-1}$ is carried to a test
+of width $Ks$ at scale $S$, with its center transformed as well.
+Test volumes and squared input norms both acquire $K^{-(n-1)}$,
+since transformed Fourier data carry $|\det M|$. Restoring output
+volume costs $O(K^{n+1})$.
+
+Here are details on uniformity in the change in
+\cite[(5.1)--(5.6)]{G}. Homogeneity and Taylor's formula give
+\begin{equation}\label{rescaledphase}
+ P(z,M\eta)=Y_x\cdot\eta+
+ \int_0^1(1-b)\frac{\eta'{}^t P_{\xi'\xi'}
+ (z,(\omega\eta_n+b\eta'/K,\eta_n))\eta'}{K^2}\dd b .
+\end{equation}
+In variables $Y/\lambda'$ the old variables $u/\lambda$ are
+linear with coefficients $O(1/K)$ and the old time has derivative
+one. The inverse chart in these variables has uniform fixed-order
+bounds. Dividing \eqref{rescaledphase} by $\lambda'$ cancels the
+denominator in the remainder against the size of the old phase.
+Each additional transverse frequency derivative of its Hessian
+costs $O(1/K)$. At the central slope the spatial mixed block is
+the identity. The time Hessian there is the derivative of the
+old transverse Hessian along the ray at fixed $u$, hence is the
+curvature form, uniformly definite after choosing sign.
+
+The bounds are uniform under successive
+subdivisions. Write $M_{\omega,K}$ for $M$. The product with
+$M_{\beta,H}$ is $M_{\omega+\beta/K,KH}$. Subtracting the phase at
+a new center cancels the previous subtraction. Differentiating in
+the new frequency gives exactly the coordinates for the product
+matrix, up to translation. Thus all derivative bounds may be taken
+directly from the original chart. At a fixed differentiability
+order first normalize the central curvature form and take the
+initial output patch and angular aperture small. An initial fixed
+angular dilation in \eqref{rescaledphase} makes the higher slope
+derivatives of the time derivative small. Spatial derivatives of
+the nonlinear term gain the inverse dilation from $u/\lambda$.
+The time Hessian stays close to its initial value by continuity.
+On a ball of radius $S$, normalizing the phase increment by $S$
+gives an additional factor $(S/\lambda')^{j-1}$ for $j\ge2$
+output derivatives. These choices give the normalized rank,
+curvature and finite derivative margins of \cite[Section 3.2]{G}
+and, at a fixed order, \cite[Section 3]{Sch}. Amplitude derivatives
+are uniformly bounded by the same chain rule. We keep the
+smooth amplitude throughout.
+
+Use two fixed frequency patches with a margin between them.
+Keep the amplitude in the inner one. After dilation insert in the
+amplitude a slope cutoff supported there and equal to one on
+the new cap, choosing a small fixed multiple of $K^{-1}$ for
+the original aperture. Its fine support halo is $O(K/\sqrt R)$
+after dilation. The cutoffs have values in $[0,1]$. A slope
+derivative of order $j>0$ on a factor from $i$ dilations earlier
+gains at least $2^{-ij}$ by the product formula. Hence all
+Leibniz sums at fixed order are bounded. The radial coordinate
+is unchanged. At \emph{every} child, including angular children,
+multiply the new data by a smooth outer cutoff equal to one on
+the amplitude support. This leaves the output unchanged and
+resets the frequency margin after each window convolution.
+Use only child balls meeting the current output domain. For
+induction starting at $(R_0,\lambda_0)$, the ratio $R/\lambda$
+never increases. By the product formula, one step moves the center
+in original unit chart coordinates by at most $C R_0/\lambda_0$.
+There are $O_\epsilon(1+\log R_0)$ steps, so the total is
+$o(1)$ as $R_0\to\infty$ by the parameter margin. This keeps all
+descendants inside the fixed extension of the chart. For bounded
+starting radii one uses the elementary estimate directly.
+
+\smallskip\noindent
+\emph{Comparison at a new center.}
+We include time subdivision to identify the cost of changing the
+lattice. Write $L=K$, $J=1$ for angular dilation, and $L=1$,
+$J>1$, $\omega=0$ for time subdivision, using the old output
+coordinates in the latter case. Put $R'=R/L^2$, $S=R'/J$,
+$M=M_{\omega,L}$. Child centers $z_c$ in parent coordinates
+are within $O(R)$ of $z_0$. For retained labels $\mathcal I$
+in the cap (unrestricted for time subdivision) put
+\[
+ \widehat G(\eta)=\chi(\eta)|\det M|
+       \sum_{T\in\mathcal I}\widehat g_T(M\eta),\qquad
+ \widehat g_T=e^{i\phi^\lambda(z_0,\cdot)}\widehat F_T ,
+\]
+with $\chi$ the outer cutoff. The phase is $P(z,M\eta)$.
+With $W$ the parent density we claim
+\[
+ \|G\|_2^2\lesssim R^{C\delta_i}L^{1-n}E_{\mathcal I}^2,
+ \qquad W(G,B_S)^2\lesssim R^{C\delta_i}J^{n-1}W^2 .
+\]
+The first bound is synthesis followed by Plancherel. For the
+second, the old boxes now have centers $M^tv_T$, slopes
+$\rho_T=L(\sigma_T-\omega)$ and dimensions $\sqrt{R'},1$ in
+long and short coordinates. Analysis adds the phase
+$\Psi=P(z_c,M\eta)$. Its nonlinear derivatives on the patch are
+$O_j(R')$ by \eqref{rescaledphase}. After linear subtraction at
+$(\rho_T,1)$ the remainder has bounded derivatives in the old
+unit frequency box. So do $\chi$ and the new cap multipliers,
+since $S^{-1/2}\ge(R')^{-1/2}$ and the caps must overlap.
+Insert a smooth old cap cutoff. Integration by parts and the
+box tail estimate thus localize the result at
+$M^tv_T-\nabla\Psi(\rho_T,1)$ with the old dimensions, up to
+$R^{\delta_i}$ inflation and rapid tails relative to $W$.
+
+Fix a child test $V$ of width $s\ge S^{-1/2}$. Only old slopes
+$\rho_T$ in an $O(s)$ neighborhood occur. Split them into
+$O(J^{(n-1)/2})$ cubes of width $u=s/\sqrt J\ge(R')^{-1/2}$.
+In the frame of each cube center $\beta$, translate $V$ by
+$\nabla\Psi(\beta,1)$. The translation error across this cube
+is $O(R'u)$ and $O(R'u^2)$, respectively, by Euler's identity.
+Reorienting $V$ adds at most $O(Ss^2)$ on the short side. Now
+\[
+ Ss\le R'u,\quad Ss^2=R'u^2,\quad
+ \sqrt{R'}\le R'u,\quad 1+u\sqrt{R'}\le 2R'u^2 .
+\]
+The last two bounds include the old fine box and its shear.
+Thus per cube the relevant old labels are covered by
+$O(R^{C\delta_i})$ parent tests of width $u/L$, each of volume
+comparable to
+\[
+ R^n(u/L)^{n+1}= L^{n-1}J^{(n-1)/2} S^n s^{n+1}.
+\]
+This is uniform in the translation of $V$. Outside these tests
+the inflated windows miss after transport. The tails sum even
+over all old retained labels and child windows in the test since
+both counts are polynomial. Take the \emph{union} of the relevant
+labels before synthesis. Apply the forward square sum bound to
+their new analysis and the first inequality above to this union.
+The volume ratio, number of cubes and determinant give precisely
+$J^{n-1}$ after division by $|V|$.
+
+For angular dilation tile the base centers by the $K^{-1}$ tests.
+Each group maps to a cube of side $O(S)$ on a base grid of mesh
+comparable to $S$. By \eqref{rescaledphase},
+$\partial_\eta P(z,M\eta)=Y_x+O(S)$ on the cap and $|Y_t|\lesssim S$.
+The inflated fine widths are $o(S)$ for $K\le R^{1/1000}$.
+Consequently each group needs only boundedly many radius $S$
+balls meeting the transformed domain, with bounded overlap
+across groups, up to rapid tails. If \eqref{densityinput} is
+available at $S$ with constant $C_*$, the comparison summed over
+these balls and groups gives, up to rapid errors,
+\[
+ \int_{B_R}|U_{\cT,\tau}|^{p_+}
+ \lesssim C_* R^{C\delta_i}K^2 S^{4/3+\epsilon}
+                   E_{\cT,\tau}^2 W^{p_+-2}.
+\]
+Here $K^{n+1}K^{1-n}=K^2$ and
+$S\le(\lambda')^{1-\epsilon}$ if $R\le\lambda^{1-\epsilon}$.
+This implication uses only the smaller radius. After
+Section~\ref{direct} it gives \eqref{cap} by taking the losses
+to zero independently of the geometric choice of $K$.
+By interpolation of integrals with weights $1/4,3/4$ at $2,p_+$,
+\begin{equation}\label{sumcaps}
+ \sum_\tau\int_{B_R}|U_{\cT,\tau}|^p\ls K^{-1/2}\HH .
+\end{equation}
+\subsection{Refinement by a decreasing spatial tolerance}
+\begin{proof}[Proof of \eqref{refined}]
+Let $\beta=q/2-1=2/(n-1)$ and take a small fixed $\nu>0$,
+eventually tending to zero. Put $H$ dyadic in $[R^\nu,2R^\nu)$
+and $D_j=H^j$ for $0\le j\le J$, where $J$ is maximal with
+$D_J\le R^{1/2-4\nu}$. Use a nested grid of slope cubes of width
+$1/D_j$ in a fixed unit patch. Assign a label by its central
+slope $\sigma_T$, including only the given subcollection. Angular
+supports extend into bounded enlargements of these cubes. Put
+\begin{align*}
+ d_T(z)&=\partial_\xi P(z,(\sigma_T,1))-v_T,\\
+ e_T(z)&=|d_T(z)'|/\sqrt R+
+             |d_T(z)_n+\sigma_T\cdot d_T(z)'| .
+\end{align*}
+Here $v_T$ is the base center. For a cube $\tau$ of generation $j$ let
+\[
+ m_\tau(z)=R^{-B_1}D_j^{-(n-1)}
+  +\sum_{T\prec\tau}\omega_T
+       \ind_{\{e_T(z)\le (2J+2-j)R^{4\nu}\}} .
+\]
+The first terms add exactly from children to parent. With parent density normalized to one, take $B_1$
+larger than $2B+(n-1)/2$, so every nonzero weight dominates
+the auxiliary root term. Restore homogeneity at the end.
+Take the incidence enlargement at the root to include
+$e_T\le R^{5\nu}$ and use fine balls of radius $H^2$.
+Thus $m_{\rm root}\le 2\mu$ on $Y$ whenever there is positive
+incidence and $\mu$ is the maximum incident weight. Zero incidence
+gives only the packet tails.
+
+At a node use the coordinates of \eqref{rescaledphase} with
+$K=D_j$. Cover by output boxes $B$ of radius $H^2$ in these
+coordinates and denote by $B^+$ their $R^\nu$ dilates. For
+$z,z'\in B^+$ and $T\prec\tau$, the mean value theorem gives
+\[
+ |e_T(z)-e_T(z')|\le C H^2 R^\nu(1+D_j/\sqrt R)<R^{4\nu}.
+\]
+Indeed $M^t(d_T(z)-d_T(z'))$ is a difference of transformed phase
+gradients at a bounded slope. Its mixed derivatives are bounded.
+The formula for $w_n+\sigma'\cdot w'$ above controls the short
+component with no loss. Consequently
+\begin{equation}\label{budget}
+ \sum_{\tau'\text{ child of }\tau}\sup_{B^+}m_{\tau'}
+       \le\inf_B m_\tau .
+\end{equation}
+Every label counted anywhere on the left is available everywhere
+on the right. In particular this comparison needs no assumption
+on the distribution of incidence inside a box.
+
+Write $U_\tau$ for the sum with labels below $\tau$. Local cone
+decoupling on $B$ gives
+\[
+ \int_B |U_\tau|^q
+ \le C_\epsilon H^{q\epsilon}
+ \left(\sum_{\tau'}\|U_{\tau'}\|_{L^q(B^+,w_B)}^2\right)^{q/2}
+\]
+up to a rapid error. Here and in the sum below the measure is
+the original output volume, since the node Jacobian is comparable
+to a constant which cancels. The cone localization is that proved
+in the first exclusion of Lemma~\ref{planes}, with $q$ in place
+of $p$. Indeed $H^4R^{2\nu}/(\lambda/D_j^2)\lesssim R^{-2\nu}$
+so Taylor expansion on $B^+$ gives the same arbitrary accuracy.
+This use of the local cone inequality is independent of the
+incidence argument. The weights $w_B$ sum boundedly. The tail
+outside $B^+$ is negligible by choosing the decay order after
+$B_1,\nu$, using the polynomial bound on each output.
+
+Use H\"older on the sum with weights $a_{\tau'}=\sup_{B^+}m_{\tau'}$,
+namely $(\sum x_i^2)^{q/2}\le(\sum a_i)^\beta\sum x_i^q a_i^{-\beta}$.
+By \eqref{budget} the first factor is absorbed on dividing by
+$(\inf_B m_\tau)^\beta$. In the remaining integrals we may replace
+$a_{\tau'}^{-\beta}$ by $m_{\tau'}(z)^{-\beta}$. Set
+\[
+ I_j=\sum_{\tau}\int_{\Omega_j}|U_\tau|^q m_\tau^{-\beta},
+ \qquad \Omega_j=B_{R+jR^{1-4\nu}} .
+\]
+The original diameter of $B^+$ is at most $CD_j^2H^2R^\nu
+\lesssim R^{1-5\nu}$. Summing over boxes meeting $\Omega_j$ gives
+$I_j\le C_\epsilon H^{q\epsilon} I_{j+1}$ up to the indicated
+errors. The cover and all enlargements fit in the initial chart.
+
+At the last level at most
+$C_\nu(1+\sqrt R/D_J)^{n-1}R^{4n\nu}=O_\nu(R^{10n\nu})$
+labels at a node meet its tolerance at a point, by counting
+directions and then base boxes. The others have rapidly decreasing
+output by integration by parts. Cauchy--Schwarz on the retained
+terms and the same weighted H\"older inequality give
+\[
+ I_J\lesssim_\nu R^{10n\nu q/2}
+   \sum_T\omega_T^{-\beta}\int_{\Omega_J}|U_T|^q
+ \lesssim_\nu R^{10n\nu q/2}R E_\cT^2 .
+\]
+The last step uses cap volume to give
+$\|U_T\|_\infty\lesssim\sqrt{\omega_T}$ and the fixed-time
+quadratic bound. Quantitatively, for any $\chi>0$ the loss in
+\eqref{refined} can be taken to be $C_\chi R^\chi$ for every
+ball in Proposition~\ref{metricendpoint}. Indeed the product
+of the decoupling losses is at most
+$C_\epsilon^J R^{q\epsilon/2}$. Take the decoupling exponent
+and $\nu$ small compared with $\chi$, then $\delta_i\ll\nu$.
+The depth is bounded in terms of $\nu$. This proves the uniform
+estimate with the same enlarged incidence throughout.
+\end{proof}
+
+\subsection{The endpoint for metric cones}\label{direct}
+\begin{proof}[Proof of \eqref{densityinput}]
+We use two scales of induction as in \cite[Sections 6--9]{G}.
+The selection below monitors just one weighted incidence sum.
+The transverse restriction estimate replaces the trilinear count.
+We use two local facts proved within Lemma~\ref{planes} below, namely
+its cone inequality on a single box and the Gram kernel estimate
+on a slab. Neither uses \eqref{endpoint} or \eqref{sumcaps}.
+
+Write $P_*=p_+$, $E=\|G_0\|_2$, $W=W(G_0,B_R)$, displaying
+the powers of $W$ even when normalized. Induct on radius with constant $C_*$ in the
+integral inequality. Use the normalized coordinates of
+\eqref{rescaledphase}, also for all descendants. Use
+dyadic $K\asymp R^a$, $J\asymp R^b$ locally in this proof,
+$0<b\ll a\ll\epsilon$, independently of \eqref{params}.
+In estimates below $\lesssim_\circ$ allows $C R^\chi$, with
+$\chi$ arbitrarily small \emph{after} $a,b$ are fixed, including
+fixed powers of logarithms. This is achieved by choosing the
+decoupling losses, $\nu$ in \eqref{refined} and packet inflation
+sufficiently small, in that order. Bounded radii follow from
+the pointwise estimate after \eqref{density} and $W\lesssim E$.
+
+Keep only labels active on a fixed enlargement of $B_R$, using
+the cutoff following \eqref{density}. Then
+\[
+ \max\omega_T\lesssim W^2,\qquad
+ \sum\omega_T\lesssim_\circ R^{(n+1)/2}W^2,\qquad
+ \sum\|F_T\|_2^2\lesssim E^2 .
+\]
+Indeed the active base centers are in a ball of radius $O(R)$,
+so use the unit aperture tests. All errors can be made smaller
+than $R^{-10}E^2 W^{P_*-2}$ in the final integral by fixing
+a large cutoff exponent, then the tail orders. For $W=1$
+each retained subfamily has polynomially bounded energy,
+independently of $E$, so this convention applies also inside
+\eqref{refined} and the local cone inequality.
+
+\smallskip\noindent
+\emph{Short time intervals.}
+At radius $S=R/J$ and distance $O(R)$ from the parent center
+use the comparison in Section~4.4 with $L=1$. The new input of
+any selected family has density $\lesssim_\circ J^{(n-1)/2} W$
+and squared norm bounded up to the same small losses by the
+sum of its old label energies.
+
+Divide time into $O(J)$ intervals of length $R/J$, called strips.
+Suppose each label is assigned to at most eight strips, contributing
+its full output on each assigned strip. In a strip cover by balls
+of radius $S$, retaining on each only active labels. Each label
+is retained on boundedly many balls since the central speed is
+bounded and the width is $o(S)$. Induction with the preceding
+comparison bounds the sum of the integrals up to the allowed
+losses by
+\[
+ C_* S^{4/3+\epsilon}
+ J^{(n-1)(P_*-2)/2} E^2W^{P_*-2}
+ = C_* J^{-\epsilon} R^{4/3+\epsilon} E^2W^{P_*-2}
+\]
+so this step pays no power of $K$.
+
+\smallskip\noindent
+\emph{A stopping rule.}
+Use half-open grids with ordered strips of width $R/J$.
+Subdivide into coarse cubes $Q$ of side comparable to $\sqrt R$,
+then cells $B$ of side comparable to $K^2$, using dyadic
+subdivision relative to the strip width. Use full boxes for
+centers and incidence, clipping to $B_R$ only for integration.
+Say $T\sim B$ if $e_T\le R^{5\nu}$ somewhere on a fixed
+enlargement. Use $H^2\ll K^2$ in \eqref{refined}, so this test
+includes incidence on all fine balls meeting $B$. Enlarge the
+test for $Q$ to include all its children's tests. Nonincident
+terms on the smaller set contribute only rapid tails.
+
+Start with all cells and all active labels on every strip. At
+each step there is a set $X$ of cells and a label family
+$\mathcal I_i$ on each strip $i$. Track
+\[
+ I=\sum_{B\in X}\int_B |U_{\mathcal I_{i(B)}}|^{P_*},
+ \qquad
+ D=\sum_{B\in X}\sum_{T\in\mathcal I_{i(B)},\,T\sim B}\omega_T .
+\]
+Group the cells by dyadic incident weight $[d,2d)$, $d>0$.
+For one such class $X'$ count for every pair $(T,i)$ the cells
+of $X'$ in strip $i$ incident to $T\in\mathcal I_i$. Group pairs
+by dyadic count $[h,2h)$, $h>0$. Within each count class separate
+the labels occurring in at most eight distinct strips of that class
+from those occurring in more. Keep \emph{all} pairs of one part,
+using the full selected sum on each corresponding strip. Denote
+the resulting quantities on $X'$ by $I',D'$.
+
+Some choice satisfies
+\[
+ I^{1/P_*}\lesssim (1+\log R)^{1+1/P_*}(I')^{1/P_*}
+                         +\mathcal E_A W .
+\]
+Indeed zero weight cells and zero count pairs contribute only
+the indicated tails. There are $O(1+\log R)$ positive classes
+at each division, by the weight cutoff and the number of cells.
+Take the largest integral at the cell division, then apply the
+triangle inequality in the direct sum of cell $L^{P_*}$ spaces
+at the pair division. If no positive class exists only the error
+remains. The few-strip alternative is covered by short time
+induction, enlarging its integration sets to the strips.
+
+In the other alternative repeat with these pairs and $X'$ if
+$D'<R^{-\xi}D$, $\xi>0$. For large $R$, a positive $D/W^2$
+lies between $R^{-\Lambda}$ and $R^{2(n+1)}$, by the cell
+count and the total weight bound. Thus at most
+$1+\lceil(\Lambda+2(n+1))/\xi\rceil$ steps are needed, so the
+total logarithmic loss is a fixed power. Otherwise stop with
+\begin{equation}\label{stable}
+ d\,\#X'\le D\le R^\xi D'
+ \lesssim R^\xi Jh\sum_T\omega_T .
+\end{equation}
+The last inequality counts fewer than $2h$ incidences per pair
+and $O(J)$ pairs per label. Each surviving pair has another
+selected pair for the same label at strip index distance at least
+three, hence at least $h$ witnesses in $X'$ at distance
+$\gtrsim R/J$ in time. The new weight on each cell is at most
+$2d$. We use a lower bound only for the old weight on $X'$.
+
+\smallskip\noindent
+\emph{Counting through a distant cell.}
+On each $Q$ minimize the incident weight left after deleting a
+slope ball of radius $C/K$ with arbitrary center, using the
+retained family on its strip and membership by central slope.
+Write $M_Q$ for the minimum, computed once for the whole cube.
+Fix a strip and a class $M_Q\in[M,2M)$, $M>0$. Let $l_0$ be
+the largest number of these cubes incident to one label of this
+strip. Then
+\begin{equation}\label{brush}
+ l_0 M h\lesssim_\circ (KJ)^{C_n}\#X'\, W^2 .
+\end{equation}
+Take a maximizing label as stem. In each of the $l_0$ cubes
+delete the ball about its slope, leaving at least $M$ in weight.
+For every remaining incident $T$ count with weight $\omega_T$
+the triples $(Q,T,B')$ with $B'$ one of its distant witnesses.
+This gives the left side even when the incidence in $Q$ takes
+place outside $X'$. Fix $B'$ with center $(y,t')$.
+
+Work in units of $R$. Write $x_0(s)$ for the stem and
+$v(\sigma)$ for the velocity at the chart ball center, with
+$v_0$ that of the stem. The position $F(s,\sigma)$ at $t'$ of
+the ray from $x_0(s)$ of slope $\sigma$ satisfies
+\[
+ F(s,\sigma)=x_0(0)+s v_0+(t'-s)v(\sigma)+O_{C^1}(R/\lambda).
+\]
+Indeed the velocity field solves
+$(D_x\partial_\xi\phi)v=-\partial_t\partial_\xi\phi$.
+On the bounded extension it differs from the frozen field by
+$O_{C^1}(R/\lambda)$, also in slope. Integrate the flow and its
+variational equations. In particular the start-time derivative
+is the spatial flow derivative applied to the difference between
+the stem and launch velocities. Mixed rank converts incidence
+into distance from the ray. At the coarse center time $s$, both
+rays are within $O(R^{-1/2+5\nu})$ of the center by bounded
+speed. At the witness time the second ray is within this same
+distance of $y$, since $K^2\ll\sqrt R$. Flow stability gives
+$|F(s,\sigma)-y|\lesssim R^{-1/2+5\nu}$.
+
+For the frozen cone $\tau=f(\xi)$ in spatial frequencies the
+velocity is $-\nabla f$. For convex sign use the unit normal
+$n_\sigma$ opposite to the corresponding spatial frequency
+$\zeta_\sigma=(\alpha_\sigma,1)$. Then
+\[
+ |\zeta_\sigma| n_\sigma\cdot(v(\sigma)-v(\rho))
+ = f(\zeta_\sigma)-\nabla f(\zeta_\rho)\cdot\zeta_\sigma
+ \gtrsim|\sigma-\rho|^2
+\]
+by Euler's identity, definiteness and the bi-Lipschitz slope
+change. Reverse the normal for concave sign. Compare candidates
+on the same side of $t'$ with $L_j=|t'-s_j|$, $L_1\ge L_2$.
+The model difference up to sign is
+\[
+ A=(L_1-L_2)(v(\sigma_1)-v_0)
+              +L_2(v(\sigma_1)-v(\sigma_2)).
+\]
+Pair with $n_{\sigma_1}$, so both contributions have the same
+sign and $|s_1-s_2|\lesssim K^2 |A|$. Subtract the first term
+and use $L_2\gtrsim J^{-1}$ and the bi-Lipschitz velocity map
+to get
+\[
+ |s_1-s_2|+|\sigma_1-\sigma_2|\lesssim JK^2 |A| .
+\]
+The $C^1$ error times this parameter distance can be absorbed
+since $JK^2 R/\lambda=o(1)$. A pointwise approximation alone
+would not give this step.
+
+The mesh in time and slope is comparable to $R^{-1/2}$, giving
+$O((JK^2R^{5\nu})^n)$ choices per side. At each time the stem
+meets $O(R^{5n\nu})$ possible coarse cubes. For a fixed slope
+the witness determines the base point in original units up to
+$O(\sqrt R R^{5\nu}+K^2)$ and $O(R^{5\nu}+K^2)$ in the long
+and short coordinates by the formula for $e_T$. The spacings
+$\sqrt R,1$ give $O(K^2R^{5n\nu})$ choices. Multiplying these
+counts and using $\omega_T\lesssim W^2$ proves \eqref{brush}.
+
+\smallskip\noindent
+\emph{Exceptional caps.}
+On each strip assign its retained labels once to a fixed grid
+of caps at aperture comparable to $K^{-1}$. Take a sufficiently
+small fixed multiple of $K^{-1}$ so the rescaled supports fit
+in a normalized patch. At each cell exclude caps meeting the
+deleted slope ball for $M_Q$. Among incident labels outside
+that ball minimize weight left by deleting one further slope
+ball of radius $C/K$. Write $\mu_B$ for the minimum. Exclude
+also all caps meeting this second ball. Take $C$ larger than
+ten times the aperture constant.
+
+There are boundedly many excluded caps per cell. Use the
+triangle inequality there for these caps and the remaining sum.
+By disjointness of the cells we charge each excluded cap at
+most its full integral once per strip. Apply the smaller-radius
+implication of Section~4.4 with $S=R/K^2$. The old label energies
+sum to at most $CJE^2$ over strips and caps. Thus the excluded
+integrals divided by $C_* R^{4/3+\epsilon}E^2 W^{P_*-2}$ cost
+at most, up to the allowed losses,
+\[
+ J K^{2-2(4/3+\epsilon)}=J K^{-2/3-2\epsilon}.
+\]
+No power of the total number of caps enters this induction term.
+
+\smallskip\noindent
+\emph{The other caps.}
+Fix a strip, a dyadic class $M_Q\sim M$, a class
+$\mu_B\sim\mu>0$ and a surviving output cap $\tau$.
+Use the union $Y$ of corresponding cells. A zero minimum leaves
+only tails. As the whole cap misses both balls, its incident
+weight is at most $2\mu$. Outside the first ball delete a ball
+centered on $\tau$ instead of the last minimizing ball. This
+leaves at least $\mu$ per cell in plates transverse to $\tau$.
+Their union in a cube has weight at most $M_Q<2M$ by nested
+incidence. These covering labels may belong to caps excluded
+from the output. Multiplying \eqref{brush} by $\mu/h$ and using
+$\mu\le2d$ and \eqref{stable}, we obtain
+\[
+ l_0 M\mu\lesssim_\circ (KJ)^{C_n} R^{\xi+(n+1)/2}W^4 .
+\]
+Write $I_s=\int_Y|U_\tau|^s$ for this strip's cap output.
+By \eqref{refined} and the transverse restriction calculation in
+Lemma~\ref{planes},
+\[
+ I_q\lesssim_\circ R\mu^{2/(n-1)}E^2,\qquad
+ I_2\lesssim_\circ K^{C_n}l_0 M\mu^{-1}E^2 .
+\]
+For the first bound use the finer balls meeting the cells with
+the enlarged incidence test. For the second, in each $Q$ take
+the union of the cells covered by any one transverse label.
+It is contained in that label's single affine slab at $Q$ of
+thickness $O(K^2+R^{5\nu})$. This follows by Taylor expansion
+of the short coordinate on $Q$ with remainder $O(R/\lambda)$.
+Thus each covering label is charged only once per cube. Write
+$E_{\tau,Q}^2$ for the energy of all output labels in $\tau$
+incident to $Q$. Apply the slab bound to this fixed sum, since
+the other terms are rapid tails. Multiplicity and the definition
+of $l_0$ give
+\[
+ \mu I_2\lesssim_\circ K^{C_n}\sum_Q M_Q E_{\tau,Q}^2
+ \lesssim K^{C_n}M l_0 E^2 .
+\]
+Eliminate $l_0 M$ first, giving $\mu^{-2}$ in $I_2$.
+Then H\"older with weights $(n-1)/n,1/n$ on $I_q,I_2$
+cancels the weight exactly and gives
+\[
+ I_{2+4/n}\lesssim_\circ
+ (KJ)^{C_n}R^{(3n-1)/(2n)+\xi/n}E^2 W^{4/n}.
+\]
+As suggested in \cite[Section 3.4]{W}, use the global quadratic
+bound as well. Giving the last integral weight
+$\theta=2n/(3(n-1))\le1$ and $I_2\lesssim_\circ RE^2$ weight
+$1-\theta$ gives $P_*$, since
+\[
+ 2+\theta\,4/n=P_*,\qquad
+ 1+\theta((3n-1)/(2n)-1)=4/3.
+\]
+In dimension three the weight is one. All estimates here are
+for one fixed sum on the whole strip restricted to $Y$.
+The remaining sums and triangle inequalities cost only logarithms
+and powers of $KJ$ in this last estimate.
+
+Take $\xi<\epsilon/10$, then $0<a<1/1000$ so small that all
+powers of $KJ$ here together cost less than $R^{\epsilon/4}$
+and $2a+b<\epsilon$, hence $JK^2R/\lambda=o(1)$. Choose
+$0<b<a\epsilon/4$, then take the losses implicit in
+$\lesssim_\circ$, including the full stopping loss, smaller in
+total than $b\epsilon/4$. The two induction terms together cost
+less than
+half the claimed bound beyond a fixed radius. The last estimate
+is independent of $C_*$. This closes the induction.
+\end{proof}
+\section{Avoiding planes on nested grids}\label{grids}
+
+Use one global grid of $K^{-1}$ caps assigned by central slope,
+and a smooth orthonormal frame at each coarse center. In metric
+space-time a ray tangent is $(1,v)$ with $|v|=1$. The slope map
+is locally bi-Lipschitz onto its image. At fixed slope $v$ varies
+by $O_*(R^{-1/2})$ on a coarse cube, with $O_*$ allowing
+the losses in $\ls$. Set
+\[
+ j_*=h_*-1=l+1,\qquad M_0=R^{(l+1)/2-\eta}.
+\]
+A cube is rich for $\cT$ if for every linear space of dimension
+at most $j_*$, deleting the whole caps meeting its $CK^{-2}$
+neighborhood in these direction coordinates leaves incident
+weight at least $M_0$. One may add boundedly many neighbors
+per deleted cap, keeping the same rule throughout.
+
+\begin{lem}\label{planes}
+For fixed $\cT$ the total $p$th power on cubes which are not rich
+is bounded, up to $N^{o(1)}$, by
+\begin{equation}\label{bad}
+ \big(K^{-1/(n-1)}+
+ K^{200(n+1)^2}R^{-\eta/(n-1)}\big)\HH .
+\end{equation}
+\end{lem}
+\begin{proof}
+Choose a witnessing $j$-plane on each such cube. If its
+neighborhood meets the direction surface, the plane meets the
+slice of time one in an affine $(j-1)$-plane. Indeed a nearby
+point has time $1+O(K^{-2})$, so division by that coordinate
+moves it by $O(K^{-2})$. Write the affine plane as $w+V$ with
+$w\perp V$. For every such $v$ its projection $w+y$ satisfies
+\[
+ \big||y|^2-(1-|w|^2)\big|\lesssim K^{-2},\qquad y\in V .
+\]
+This shell lies within $O(K^{-1})$ of a sphere of bounded radius,
+possibly a point. Its $K^{-1}$ covering number is
+$O(1+K^{j-2})$, counting a zero-dimensional slice separately.
+Each covering ball meets $O_*(1)$ caps. The order matters at
+tangency. A $K^{-1}$ neighborhood of a tangent line in the
+slice would already contain an arc of length comparable to
+$K^{-1/2}$.
+
+\smallskip\noindent
+\emph{First exclusion.}
+On boxes of side $K^2$ use the cone $\ell^2(L^p)$ inequality of
+Bourgain and Demeter \cite[Theorem 1.2]{BD}, in dimension $n+1$.
+For a set $I$ of caps fixed on the box $D$, the needed localized
+form is
+\[
+ \Big\|\sum_{\tau\in I}U_{\cT,\tau}\Big\|_{L^p(D)}
+ \ls \Big(\sum_{\tau\in I}
+       \|U_{\cT,\tau}\|_{L^p(w_D)}^2\Big)^{1/2}.
+\]
+Here $w_D$ decays rapidly off $D$ and the usual negligible tail
+is allowed. To justify the cone support, multiply by a Schwartz
+cutoff adapted to $D$, bounded below in modulus there, with
+Fourier support of radius $cK^{-2}$. Linearize the phase at the
+center. The image of the frequency parametrization under the
+space-time gradient is the metric light cone. In unit box
+coordinates the phase derivatives of order $j\ge2$ are
+$O_j(K^{2j}\lambda^{1-j})$. On an $R^{1/100}$ enlargement the
+nonlinear phase is $O(K^4R^{2/100}/\lambda)$. Taylor expand the
+phase and amplitude to sufficiently high fixed order there, and
+then expand the exponential of the nonlinear part. The error is
+$O_L(R^{-L})$ for any prescribed $L$ on taking enough terms.
+Beyond the enlargement use Schwartz decay, including for the
+polynomial terms. Multiplication by a polynomial preserves the
+Fourier support of the cutoff. Thus each contribution is within
+$O(K^{-2})$ of its conic sector. Apply cone decoupling to the
+localized polynomial approximants. Each standard projection
+meets $O_*(1)$ of the original sectors and conversely, by mixed
+rank and the direction chart. In coordinates of a tangent
+plate the projection has a smooth cutoff at unit scale, hence
+bounded kernel $L^1$ norm after undoing the dilation. Returning
+to the original functions gives the displayed inequality.
+
+For later use the same reduction holds after angular rescaling.
+At a point the cone is changed by an invertible linear map on
+covectors. In normalized coordinates around a generator the
+quadratic equation has the form
+$sz=Q(y)+zb\cdot y+c'z^2$ with $Q$ uniformly positive definite.
+On $s=1$ the cubic part $Q(y)b\cdot y$ controls $b$ and the
+quartic part $Q(y)(b\cdot y)^2+c'Q(y)^2$ then controls $c'$.
+The bounded normalized derivatives give a uniformly conditioned
+shear of $s$ and normalization of $Q$.
+
+Use disjoint boxes with their outer balls of bounded overlap,
+assigning boundary pieces to their parent cube. The excluded caps
+are fixed before localization on each piece. Taking the $p$th
+power, applying H\"older to the at most $O_*(K^{l-1})$ caps and
+using \eqref{sumcaps} costs
+\begin{equation}\label{delete}
+ K^{(l-1)(p/2-1)-1/2}\HH=K^{-1/(n-1)}\HH
+\end{equation}
+up to $N^{o(1)}$. The spatial weights sum boundedly for each
+global cap. No Fourier projection is applied to an output already
+multiplied by a varying selection function.
+
+\smallskip\noindent
+\emph{Second exclusion.}
+Use fine cells of the radius in \eqref{refined}. Clip each to
+its coarse parent for integration, using a full circumscribed
+ball $B$ for incidence. These balls have bounded overlap, and
+all their incidences are included at the enlarged parent.
+After the first exclusion discard at most $A_0$ further caps
+on $B$ to minimize the remaining incident weight $\mu_B$.
+Choose $A_0$ large enough to cover the fixed large enlargement of
+any one cap. The contribution just discarded costs at most a
+constant times \eqref{sumcaps}. When $\mu_B=0$ the remaining
+output on that cell is negligible.
+
+The positive weights have a polynomial lower bound. Indeed
+\eqref{near} and the lower bound on $v$ give $W\ge N^{-C}$
+by summing the pointwise packet estimates. Group by dyadic
+$\mu_B\sim\mu>0$ and by a surviving output cap $\tau$. Write
+$Y$ for the union of the clipped pieces in this group. On
+each of their full
+balls the entire $\tau$ contribution has incident weight at most
+$2\mu$. On the other hand, deleting the neighbors of $\tau$
+instead of the minimizing caps leaves weight at least $\mu$.
+Consequently there is a cover of multiplicity at least $\mu$
+in weight by plates transverse to $\tau$ at angle $\gtrsim K^{-1}$.
+These plates need only survive the first exclusion. They are used
+as a positive covering measure, independently of which terms are
+present in the output. By \eqref{refined},
+\begin{equation}\label{largeq}
+ \int_Y|U_{\cT,\tau}|^q\ls\mu^{2/(n-1)} R E^2 .
+\end{equation}
+
+\smallskip\noindent
+\emph{Transverse restriction.}
+On $Q$ use only output labels active on $Q$. A covering plate
+there lies within $O_*(1)$ of an affine hyperplane $V$ with
+normal $\partial_z\phi^\lambda(z_Q,\xi_T)$. Indeed the short-axis
+condition and homogeneity give a phase level condition, and
+the Taylor remainder is $O(R/\lambda)$. Positivity of curvature
+gives a pairing $\gtrsim K^{-2}$ of the unit normal with the
+generator of any output direction in $\tau$. Equivalently the
+smallest singular value of
+$\pi_V\partial_z\partial_\xi\phi^\lambda$ is $\gtrsim K^{-2}$,
+where the projection is onto the parallel linear space.
+This follows from mixed rank by projecting its range, the tangent
+space of the cone, onto $V$.
+
+Here is an explicit allowance for the angle loss. Set $H=\sqrt R$
+and cut $\tau$ into at most $O(K^{3n})$ frequency pieces of
+diameter $cK^{-3}$. On each piece freeze the direction of the
+tangential gradient of a phase difference at the cube center.
+Its component in that direction stays
+$\gtrsim K^{-2}|\xi-\xi'|$ by the mean value formula and the
+$O(H/\lambda)$ variation. In $H$-scaled variables higher tangential
+derivatives of order $j$ are bounded by
+$C_jH(H/\lambda)^{j-1}|\xi-\xi'|$. Integrating by parts $n+1$
+times in the frozen direction bounds the localized Gram kernel by
+\[
+ CH^n(1+HK^{-4}|\xi-\xi'|)^{-n-1}.
+\]
+Schur's test costs $CK^{4n}$. Cauchy--Schwarz across frequency
+pieces, integration across the thickness and Lemma~\ref{selection}
+are covered by $K^{100(n+1)^2}N^{o(1)}$.
+For each covering label in $Q$ take the union of all its
+assigned pieces. They lie in one slab with the above normal,
+allowing the fine ball diameter in its $O_*(1)$ thickness.
+Thus the sum of the slab bounds with weights counts each
+covering label once per $Q$, with total weight at most $M_0$.
+Divide by $\mu$ and sum the local input energies. An output
+plate meets $O_*(\sqrt R)$ coarse cubes by bounded speed and
+the inflated transverse width. We obtain
+\begin{equation}\label{smallq}
+ \int_Y |U_{\cT,\tau}|^2
+ \ls K^{100(n+1)^2}\frac{M_0}{\mu}\sqrt R\,E^2 .
+\end{equation}
+
+\smallskip\noindent
+\emph{The intermediate exponent.}
+Interpolate the integrals in \eqref{smallq} and \eqref{largeq}
+with weights $2/(n+1)$ and $(n-1)/(n+1)$. The power of $\mu$
+vanishes and the resulting exponent is $p_b=2+4/(n+1)$.
+Interpolate this integral with the global quadratic integral
+in \eqref{local2}, giving $p_b$ weight $(n+1)/(2(n-1))$.
+The final exponent is $p$ and the power of $M_0/\sqrt R$ is
+$1/(n-1)$. In particular
+\[
+ (M_0/\sqrt R)^{1/(n-1)}=R^{1/4-\eta/(n-1)} .
+\]
+Summation over $\mu$ takes logarithmically many classes as in
+\eqref{refined}. Summing over at most $O_*(K^{n-1})$ output caps
+by the triangle inequality still leaves the total $K$ loss below
+the second term of \eqref{bad}. Together with \eqref{delete}
+this proves the lemma.
+\end{proof}
+
+\begin{prop}[Nested families]\label{nested}
+There are nonempty nested families $Z_0\supset\cdots\supset Z_{h_*}$
+of coarse cubes. Every cube of $Z_0$ has, on its portion in
+the original integration domain,
+\begin{equation}\label{realmass}
+ \int_Q |u|^2\ge N^{-h_*/2-\zeta}v .
+\end{equation}
+Each cube of $Z_j$ is rich for a family $\cT_j$. For $j>0$ every
+label in $\cT_j$ meets at least $R^{1/2-\zeta}$ cubes of $Z_{j-1}$.
+\end{prop}
+\begin{proof}
+Use half-open cubes and integrate on their clipped portions.
+Write $U_0$ for the sum of all retained labels. On the parent
+ball the initial error $U-U_0$ can be taken smaller than
+$N^{-200(n+1)^2}$ by the choice of $B$ after \eqref{density}.
+The cost in \eqref{bad} is $o(N^{-pc}\HH)$ by \eqref{params}.
+Keep the cubes rich for all retained labels. Double counting
+their incidences by \eqref{weights} bounds their number by
+\[
+ M_0^{-1} O_*(\sqrt R)\sum_T\omega_T
+ \ls R^{h_*/2+\eta} v .
+\]
+Discard those failing \eqref{realmass}. Summing their mass for
+$u$ and returning to scaled coordinates costs at most
+$O_*(N^{\eta-\zeta}) R^{n+1}v$ in squared norm, since $v\lesssim1$
+and the volume conversion is $N^{n+1+o(1)}$. The same holds
+for $U_0$ by the initial error and the lower bound on $v$.
+Interpolation with \eqref{endpoint} costs
+$O_*(N^{(\eta-\zeta)/4})\HH=o(N^{-pc}\HH)$.
+Thus $Z_0$ retains \eqref{near} for $U_0$.
+
+Take $\cT_0$ to be the retained family. Given $Z_{j-1}$, let
+$\cT_j\subset\cT_{j-1}$ consist of the labels incident to at
+least $R^{1/2-\zeta}$ of its cubes. For the difference family
+\eqref{local2} costs at most $O_*(R^{1-\zeta})E^2$ there, up to
+summable tails, by reversing the sums. With \eqref{endpoint}
+this saves $R^{-\zeta/4}$ at $p$. By the
+triangle inequality the retained output still has the lower
+bound there. Apply Lemma~\ref{planes} to that output and keep the
+rich cubes among the preceding cubes. The number of steps is
+fixed. All estimates use a bounded enlargement of the original
+ball at the outset to accommodate boundary cubes.
+\end{proof}
+
+\section{Successive motions along geodesics}\label{motion}
+
+Two estimates in the construction have different roles. The fiber
+bound of Lemma~\ref{fiber} makes it possible to freeze the auxiliary
+geodesics without losing too many time vectors. The inverse bound
+for the resulting map in Section~\ref{freezing} then counts
+\emph{distinct} cubes of $Z_0$. Each already carries \eqref{realmass}
+for the unsplit output $u$, before any later deletion of labels.
+
+Fix the type $m$ first. The choices in \eqref{params} make
+$L_n\zeta<1/(16(m+3))$, where $L_n=10^{6n+6}(n+1)^5$.
+This budget covers the losses of rank and multiplicity in
+\eqref{contr}. Taylor approximation at error $N^{-1/2}$ costs
+only logarithmic degree. Thus with $q=m+3$ the format loss in
+\eqref{mass} is $N^{o(1)}$, leaving a saving of $1/(8q)$ in the
+power of $N$ before subpower losses.
+
+Use the original analytic chart and metric time. Set
+$\delta=N^{-1/2}$. The full coarse boxes have diameter
+$O_*(\delta)$ and inner radii $\gs\delta$ before clipping.
+Work in fixed larger convex normal patches. Each label has a
+single central geodesic extended over the patch. At the time
+of an incident center the ray passes within $O_*(\delta)$ by
+mixed rank, bounded speed and packet width. In particular any
+time bin of length $\delta$ contains only $N^{o(1)}$ such
+centers per label, by packing the full boxes.
+
+\begin{lem}[A fiber count]\label{fiber}
+Given a point and a direction at a prescribed time, both up to
+$\delta N^{8\zeta}$, the total possible packet weight is at most
+$N^{1/2+20(n+1)\zeta}$ for all large $N$.
+\end{lem}
+\begin{proof}
+Pull the approximate position and velocity back to time zero
+on the unit cosphere, using the fixed sheet. Flow and chart
+changes are bi-Lipschitz up to $N^{o(1)}$. This confines the
+initial slopes to $O_*(\delta N^{8\zeta})$, leaving at most
+$N^{8(n-1)\zeta+o(1)}$ fine directions. At each fixed slope the
+initial position is the base center translated by the subtracted
+frequency gradient, in the original units and dual frame. This
+follows by adding the central gradient back to the ray equation.
+Thus no bound on the size of the translation in lattice units
+is needed. The spacings are comparable up to subpowers to
+$\delta$ in $n-1$ coordinates and $\delta^2$ in the last, giving
+$O_*(N^{8n\zeta}\delta^{-1})$ possible centers per slope.
+Apply the single-label bound of \eqref{weights}.
+\end{proof}
+
+\subsection{Choosing an auxiliary geodesic}
+Start at the center $z=(t,x)$ of a cube of $Z_j$, $j\ge1$.
+Prescribe a plane of dimension at most $l+1$. Take a surviving
+$T\in\cT_j$ at that cube, an incident witness $Q'\in Z_{j-1}$
+at time $s_0$, and a label $L\in\cT_{j-1}$ there after excluding
+the line of the incoming direction. Direction distances from the
+respective forbidden spaces exceed $2N^{-3\kappa}$ in the original
+frame, since the tests have thickness $CK^{-2}$ and changes of
+frame cost at most subpowers. Variation across a cube is smaller.
+Impose $|s_0-t|\ge N^{-2\zeta}$. This costs $O_*(N^{1/2-2\zeta})$
+witnesses per label by the time count. Richness at both centers
+and Proposition~\ref{nested} bound the sum of $\omega_T\omega_L$
+over the remaining triples below by
+$M_0^2 R^{1/2-\zeta}/2$, hence by
+\begin{equation}\label{triples}
+ N^{l+3/2-2\eta-\zeta-o(1)}.
+\end{equation}
+
+Fix $L$, with central geodesic $\gamma_L$. Recover the meeting
+time $s$ by solving
+\begin{equation}\label{meeting}
+ F(s,z)=d_g(x,\gamma_L(s))^2-(s-t)^2=0 .
+\end{equation}
+First replace $x$ and $\gamma_L(s_0)$ by the points on $T$
+at $t,s_0$, transporting the velocity of $L$ to the latter
+point. The value then vanishes and first variation gives the
+derivative $2(s_0-t)(\cos\angle-1)$, where the angle compares
+the two forward velocities. Its modulus is
+$\gtrsim N^{-2\zeta-6\kappa}$. Restoring the original points
+costs $O_*(\delta)$ in both quantities by smoothness of squared
+distance. On $|s-s_0|\le\delta N^{4\zeta}$ the derivative keeps
+its sign and has modulus at least $2N^{-3\zeta}$ by the bounded
+second derivative. Thus the endpoint values have opposite signs.
+Each side of $t$ has at most one transverse root, since
+$d_g(x,\gamma_L(s))-|s-t|$ is monotone there by unit speed.
+
+For each root, the possible witness centers are within
+$O_*(\delta N^{4\zeta})$ of $(s,\gamma_L(s))$, giving at most
+$N^{6(n+1)\zeta}$ cubes by packing. At time $t$ the vector
+$\exp_x^{-1}(\gamma_L(s))/(s-t)$ approximates the forward
+velocity of $T$ within $\delta N^{8\zeta}$. Indeed both endpoints
+and the duration change by $O_*(\delta N^{4\zeta})$, and the
+inverse exponential has norm equal to the absolute duration
+on an exact connection. Division thus costs only $O(N^{2\zeta})$.
+Lemma~\ref{fiber} bounds the possible weight of $T$ for each
+choice. Dividing \eqref{triples} by these costs gives
+\begin{equation}\label{manyL}
+ \sum_{\text{possible }L}\omega_L\ge N^{l+1-40(n+1)\zeta},
+ \qquad v\gs N^{-40(n+1)\zeta}.
+\end{equation}
+For the second assertion use $(n+1)/2=l+1$ in \eqref{weights}.
+This recovers the size of the initial height layer without a
+higher norm assumption on the data.
+
+For each available $L$ fix just one connecting witness and
+label $T$. On $T$ take destinations in $Z_{j-1}$ at times
+differing from the recovered $s$ by at least $N^{-2\zeta}$.
+After rounding to a common $\delta$ grid at least
+$N^{1/2-2\zeta}$ distinct times $b$ remain by the same time
+count. Keep one destination for each $(L,b)$ at this parent.
+Record both signs $\operatorname{sgn}(s-t)$ and
+$\operatorname{sgn}(s-b)$. Moving through the meeting reverses
+the sign used to invert the chart.
+
+\subsection{The differential of a motion}
+In a neighborhood of the chosen point, the coordinates $(s,v,t)$
+represent
+\[
+ z=(t,\exp_{\gamma_L(s)}((t-s)v)),\qquad |v|_g=1 .
+\]
+Here $v$ is the forward velocity at the meeting, also when the
+meeting is in the future. Let $\Psi_L(z,b)$ replace $t$ by $b$
+in these coordinates, keeping $(s,v)$ fixed. For either endpoint
+$u=t,b$ the inverse uses its own sign. At $u=b$ one has
+$|s-b|\ge N^{-2\zeta}/2$ even after rounding. The meeting angle
+is unchanged and differs from the witness angle by
+$O_*(\delta N^{8\zeta})$. Hence at both endpoints
+$|F_s|\ge N^{-3\zeta}$. The first and second derivatives of
+the recovered $s$ cost $O(N^{3\zeta})$ and $O(N^{9\zeta})$
+by implicit differentiation. Recovering $v$ divides the inverse
+exponential by $u-s$. The product rule bounds both chart maps
+and their inverses through order two by $N^{30\zeta}$.
+
+In chart variables the differential at fixed $b$ drops just the
+$t$ coordinate. Thus its kernel is the connecting ray direction.
+For any increment, the norm of its $(s,v)$ part controls its
+distance to the kernel up to $N^{30\zeta}$ by the input chart,
+and is controlled by its output norm up to the same factor by
+the inverse output chart. The least nonzero singular value is
+at least $N^{-60\zeta}$. The new column $\partial_b\Psi_L$ has
+time component one and all old columns have time component zero.
+
+For use at nearby points we give a complex version of the chart
+argument. The squared distance, geodesics and exponential maps
+extend holomorphically to fixed neighborhoods on the compact
+patches. At a simple root with $|F_s|\ge\sigma$ and first two
+derivatives bounded by $C$, the iteration
+\[
+ s\longmapsto s-F(s,z)/F_s(s_0,z_0)
+\]
+is a contraction on a disc of radius $c\sigma/C$ if the input
+varies by at most $c'\sigma^2/C^2$. Choose the constants to make
+the derivative at most $1/2$ and the central displacement less
+than half the radius. For $\sigma=N^{-3\zeta}$ one may use
+an input ball of radius $N^{-10\zeta}$. On it the root changes
+by $O(N^{-7\zeta})$ by contraction, keeping both denominators
+separated from zero and the velocities in the analytic patch.
+All these estimates have room for a perturbation
+$O_*(\delta N^{100h_*\zeta})$ of the initial point.
+
+Start with one cube of $Z_{h_*}$. At each step take as forbidden
+plane the image of the differential in the parameters already
+chosen, at the actual point of the composed motion. The dimension
+is at most $h_*-1=l+1$. Use the selection just proved at the
+assigned cube center, identifying nearby tangent spaces by the
+fixed frame. Starting at that center, the recovered ray at the
+rounded time differs from the destination center by at most
+$\delta N^{10\zeta}$ by the velocity estimate and flow stability.
+If $e_i$ denotes the discrepancy at step $i$, the chart bounds
+give
+\[
+ e_0=0,\qquad e_{i+1}\le N^{60\zeta}e_i+\delta N^{10\zeta},
+ \qquad e_i\le\delta N^{100h_*\zeta}.
+\]
+Indeed $\delta N^{(100h_*+60)\zeta}=o(N^{-10\zeta-3\kappa})$
+by \eqref{params}, so at each step the input stays within the
+root ball and the actual kernel direction is within $o(N^{-3\kappa})$
+of the chosen direction. The fiber bound was used only at the
+assigned center, before propagating this discrepancy.
+
+To bound the least singular value of the composite, first recover
+the newest parameter increment by its time coordinate. Subtract
+the new column times that increment. On the preceding differential
+image, projection perpendicular to the kernel loses at most
+$2N^{3\kappa}$, since the excluded plane was that very image.
+Inverting on the complement costs $N^{60\zeta}$. The new column
+is a unit-speed ray in space-time and is bounded. Thus the inverse
+cost grows by at most $N^{80\zeta}$ per step.
+
+Pairwise separation would be insufficient. In flat dimension
+five make four moves with all endpoint times zero, with connecting
+velocities $v_i$ equal to $e_1,e_2,e_3,(2e_1+2e_2-e_3)/3$.
+From the origin each ray meets a line of velocity $e_5$ through
+the ray at a fixed positive time. Differentiating
+$x+(b-t)v_i(t,x)$ at zero gives the four columns
+$(0,v_i-v_{i+1})$ for $i<4$ and $(1,v_4)$. Their rank is three
+since $v_4$ is an affine combination of the first three.
+Excluding the full preceding image prevents this failure.
+
+\subsection{Freezing the auxiliary geodesics}\label{freezing}
+Give each path the product of its auxiliary label weights.
+Per parent the total child weight is at least the product of
+the first bound in \eqref{manyL} and $N^{1/2-2\zeta}$. Freeze
+an ordered sequence of auxiliary labels and pairs of signs.
+For that sequence a time vector determines at most one path,
+inductively from the root, because the witness and destination
+were fixed at each parent. The sum of the sequence weights is
+at most $(4\sum_L\omega_L)^{h_*}$ using the original family,
+by \eqref{weights} at most $O_*(N^{(l+1)h_*})$. Thus some
+fixed sequence gives at least
+\[
+ N^{h_*/2-50h_*(n+1)\zeta}
+\]
+different time vectors. Denote the resulting composite by
+$B(b_1,\ldots,b_{h_*})$. Each retained vector has a holomorphic
+polydisc of radius $N^{-200(h_*+1)\zeta}$ with bounded image.
+Indeed a single step, on a half-sized root ball, has complex
+derivative at most $N^{60\zeta}$ by Cauchy's estimate and the
+bounded chart image. Thus after $i$ steps parameter perturbations
+grow by at most $N^{70i\zeta}$, staying inside the next ball.
+On the half polydisc the second derivatives of the composite
+are bounded by $N^{500(h_*+1)\zeta}$. Its least singular value
+at the retained vector is at least $N^{-100(h_*+1)\zeta}$.
+
+Partition parameter space into cubes of side $N^{-1000(h_*+1)\zeta}$
+and keep one containing the most vectors. This costs at most
+$N^{1100h_*(h_*+1)\zeta}$. Take a retained vector as reference.
+The continued real roots stay transverse with unchanged signs
+throughout this cube by the same bounds. Successive uniqueness
+on the specified input side identifies the other retained
+branches with this continuation. The derivative differs there
+from its reference value by
+less than half the latter's least singular value. Integration on
+segments gives a bi-Lipschitz bound with inverse constant at most
+$N^{110(h_*+1)\zeta}$. Endpoints assigned to the same terminal
+cube are within $O_*(\delta N^{100h_*\zeta})$ of one another.
+Their preimages thus lie in a ball of radius at most
+$\delta N^{220(h_*+1)\zeta}$. Packing the common $\delta$ grid
+bounds their number by $N^{300h_*(h_*+1)\zeta}$.
+
+The combined loss coefficient
+$50h_*(n+1)+1400h_*(h_*+1)$ is less than $L_n/4$. Thus
+$Z_0$ has at least $N^{h_*/2-L_n\zeta/4}$ distinct terminal cubes.
+On the selected closed parameter cube approximate $B$ in the
+original analytic coordinates by its Taylor polynomial with
+error at most $\delta$. Degree $O_n(\log N)$ suffices since
+the cube lies in a fixed smaller fraction of the polydisc.
+Take the $C\delta N^{110(h_*+1)\zeta}$ neighborhood of this
+polynomial image and intersect with the fixed coordinate box
+and time interval of integration. The resulting set $S$ contains
+all assigned terminal portions by the discrepancy estimate.
+One existential block for the parameters and a squared distance
+inequality give format $(1+\log N)^{O_n(1)}$ after elimination.
+No union over the selected grid vectors enters this description.
+Cover the parameter cube by a $\delta$-grid and use the upper
+derivative bound for the true map. The codimension is
+$n+1-h_*=l$. Consequently
+\begin{equation}\label{contr}
+ |S|\le N^{-l/2+L_n\zeta},\qquad
+ \iint_S|u|^2\ge N^{-L_n\zeta}.
+\end{equation}
+Indeed $O(\delta^{-h_*})$ balls of radius
+$\delta N^{600(h_*+1)\zeta}$ suffice. For the mass sum
+\eqref{realmass} over disjoint terminal portions and apply
+\eqref{manyL}, losing at most $L_n/4+1+40(n+1)$ units of
+$\zeta$ in the exponent, up to subpowers.
+
+\begin{proof}[Conclusion of Theorem~\ref{anal}]
+Apply the localized form of \eqref{mass} with $q=m+3$ to $u$.
+All output coordinate changes and central rephasings have been
+undone. The height layer has modulus at most one, so its $L^3$
+norm is bounded even when $p_0<3$. With $l\ge1$ the upper bound
+is $N^{-1/(8q)+o(1)}$. But
+\[
+ 16q L_n\zeta=16\cdot10^{-6n-12}(n+1)^{-11}<1 .
+\]
+This contradicts \eqref{contr}. Interpolating \eqref{strict} with
+unitarity and the smooth $p_+$ bound from \eqref{densityinput} gives
+\eqref{interpolate}, allowing an arbitrary small loss at $p_+$.
+Lemma~\ref{focus} gives equality there.
+\end{proof}
+
+\section{A metric with one-sided compression}\label{metric}
+
+Use horospherical coordinates $(s,z,v)$ in a small hyperbolic
+patch, where $z=(u,w)$, $u,v\in\R^k$, and $w$ has dimension
+$n-1-2k$. For a function $\alpha$ consider the inverse metric
+with quadratic form
+\begin{equation}\label{mixed}
+ \sigma^2+e^{-2s}\big(|\xi|^2+|\nu|^2+
+                 2\epsilon\alpha(s)\xi_u\cdot\nu\big),
+\end{equation}
+where $(\sigma,\xi,\nu)$ are the dual variables. First use
+$\alpha(s)=\exp(-1/s^2)$ for $s<0$ and zero otherwise. Cut off
+only the perturbation outside a smaller patch. This is smooth
+at zero and is $O_j(\epsilon)$ in every fixed $C^j$ norm relative
+to the background. For small positive $\epsilon$ the resulting
+metric is positive definite and has sectional curvature
+$-1+O(\epsilon)<0$.
+
+At $s=0$ prescribe tangential covector $(\theta,0,0)$ with
+$|\theta|\le1/8$ and take the positive normal unit root. Let
+$\varphi_\theta$ solve $|d\varphi_\theta|_g=1$ with boundary
+value $\theta\cdot u$. Short rays give uniform coordinates
+$(\ell,z_0,v_0)$ by signed length and footpoint. Tangential
+momenta are conserved while the cutoff equals one. With
+$D(\sigma,\theta)=e^{-2\sigma}(1-e^{-2\sigma}|\theta|^2)^{-1/2}$,
+the position at height $s$ is
+\begin{align}
+ Z_\theta&=z_0+(\theta,0)\int_0^s D(\sigma,\theta)\dd\sigma,\notag\\
+ V_\theta&=v_0+\epsilon\theta
+          \int_0^s\alpha(\sigma)D(\sigma,\theta)\dd\sigma .
+ \label{rays}
+\end{align}
+These equations follow by dividing Hamilton's equations by
+$\dot s=(1-e^{-2s}|\theta|^2)^{1/2}$. In a small patch
+$0.9\le\dot s\le1$. In particular $V_\theta=v_0$ at $s\ge0$.
+On $-3a\le s\le-a/2$ the negative label derivative of $V_\theta$
+has least eigenvalue at least $\epsilon(a/4)e^{-16/a^2}$ by
+integration over $[-a/2,-a/4]$, where the derivative of
+$\theta D$ dominates the identity.
+
+Put $t_0=3a/2$, $r=a/100$, $\delta=L N^{-1/2}$ for a large fixed
+$L$. Use packets
+\[
+ f_\theta=e^{iN\varphi_\theta}
+ \chi_1((\ell+t_0)/r)\chi_2(z_0/r)\chi_3(v_0/\delta)
+\]
+with nonzero smooth cutoffs on unit balls. A grid of mesh
+$C_a\delta/\epsilon$ gives $J\asymp_a(\epsilon/\delta)^k$
+disjoint initial supports whenever $\delta/\epsilon$ is small.
+For $t_0+2r\le t\le t_0+3r$ all transported amplitudes lie in the
+same box
+\[
+ |s|+|z|\le C r,\qquad |v|\le C\delta.
+\]
+The length along each ray is then between $r$ and $4r$.
+All constants are uniform as $\epsilon$ decreases.
+
+\subsection{Spectral localization of the lower bound}
+Write $V_0=r^{n-k}\delta^k$. Transport the initial amplitude by
+\[
+ \left(\partial_t+\nabla_g\varphi_\theta\cdot\nabla_g+
+                 \tfrac12\Delta_g\varphi_\theta\right)A=0 .
+\]
+Here the gradient pairing is the metric pairing. The approximate
+wave $w=e^{iN(\varphi_\theta-t)}A$ has conserved squared norm
+comparable to $V_0$. Its amplitude derivatives of order $j\le2$
+have $L^2$ norm at most $C_a\delta^{-j}V_0^{1/2}$. The eikonal
+and transport equations cancel the $N^2$ and $N$ terms, giving
+\begin{align*}
+ \|(\partial_t^2+\Pe^2)w\|_2&\lesssim_a\delta^{-2}V_0^{1/2},\\
+ \|(\Pe^2-N^2)w\|_2&\lesssim_a(N/\delta+\delta^{-2})V_0^{1/2}.
+\end{align*}
+The scalar bounds
+$|1-\psi(\lambda/N)|\lesssim|\lambda^2-N^2|/N^2$ and
+$|\lambda-N|\le|\lambda^2-N^2|/N$ control the cutoff error and
+the initial velocity mismatch. Compare $\psi(\Pe/N)w$ with
+$U_N f_\theta$ using Duhamel on the annulus, where the sine
+propagator divided by $\Pe$ costs at most $2/N$. Thus the relative
+$L^2$ error in the true wave is bounded by
+\[
+ C_a\big((N\delta)^{-1}+(N\delta)^{-2}+L^{-2}\big).
+\]
+Choose $L$ first and then $N$ so that less than half the norm is
+lost. The true output of each packet has squared mass
+$\gtrsim_a r V_0$ in the common space-time box. Independent random
+signs remove cross terms in expectation. One choice gives total
+squared mass at least $c_a r J V_0$. H\"older on a box of volume
+$O(rV_0)$ and the disjoint input supports give a norm ratio
+$\gtrsim_a r^{1/p}J^{d_p}$.
+
+This proves the lower bounds in Theorem~\ref{counter}, both for
+fixed $\epsilon$ and for $\epsilon=c_0N^{-\gamma}$ with
+$0\le\gamma<1/2$. At fixed $\epsilon$ the same construction
+contradicts \eqref{mass} for the smooth metric since $JV_0$
+stays positive uniformly, the input stays bounded and the boxes
+have bounded format with volume tending to zero. The upper bound for \eqref{smoothline}
+follows from the smooth bound at $p_+$, interpolating with
+$L^2$ below it and the fixed-time $L^\infty$ bound above. Lemma~\ref{focus}
+supplies the other lower bound.
+
+\subsection{Analytic approximation in exponent}
+To retain an analytic metric globally one cannot cut off an
+analytic germ. Fix an integer $j\ge2$ and prescribe the
+$(j+1)$-jet of the perturbation tensor of \eqref{mixed} with
+$\alpha(s)=s^{j-1}$ at the origin. There is a global analytic
+symmetric contravariant tensor $H$ with this jet. Indeed take
+the connection Laplacian on the tensor bundle for $g_0$. Its
+eigensections are analytic by analytic elliptic regularity.
+Finite spectral sums of a smooth section converge in $C^{j+1}$
+by elliptic estimates and Sobolev embedding. The smooth jet map
+is onto by a polynomial and cutoff construction. Its restriction
+to finite sums has dense linear image in a finite-dimensional
+space and is therefore onto. Take $g^{-1}=g_0^{-1}+\epsilon H$.
+
+Use a variable radius $r_1$ for the jet comparison. On a ball
+of radius $Cr_1$, with position and length scaled by $r_1$,
+the difference from the model and its first two scaled
+derivatives are $O_j(\epsilon r_1^{j+2})$.
+The initial normal root has the same accuracy. Gronwall applied
+to the equations and to their first variations shows that
+\eqref{rays} has error $O_j(\epsilon r_1^{j+3})$ in position,
+also after differentiating in $\theta$ or scaled footpoints.
+Changing from length to height uses the positive lower bound for
+$\dot s$. For incoming heights $s<0$, $|s|\asymp a$, take
+$r_1=a$, independently of the smaller observation length. Solve
+$Z_\theta=z$ for $z_0$, possible since its footpoint derivative is
+$I+O_j(\epsilon a^{j+2})$. The extra derivative in $V_\theta$
+from this inversion is $O_j(\epsilon a^{j+3})$ since
+$\partial_\theta z_0=O(a)$. At $v_0=0$ the
+resulting $V_\theta$ has label derivative
+\[
+ \epsilon\frac{s^j}{j}
+ \big(D(0,\theta)I+\theta\otimes\partial_\theta D(0,\theta)
+                                      +O_j(a)\big).
+\]
+The symmetric main term is bounded below by $I$. Integration
+along a label segment gives separation $\gtrsim_{a,j}\epsilon
+|\theta-\theta'|$. Varying $v_0$ by $O(\delta)$ changes the
+position by $O(\delta)$. This ensures disjoint incoming packets
+as above.
+
+At fixed $\epsilon$ take $r_1=r=c_a(\delta/\epsilon)^{1/j}$
+for the outgoing comparison.
+The outgoing box has transverse width $O(\delta+\epsilon r^j)$.
+The amplitude calculation remains valid since $r\gtrsim\delta$,
+and the integrated error is uniform relative to the length $r$
+of the observation interval. Consequently
+\begin{equation}\label{approach}
+ s_p(g)\ge kd_p/2-1/(2jp).
+\end{equation}
+First choose $j$, then $\epsilon$ to enter the prescribed
+neighborhood, and only then let $N$ tend to infinity. This proves
+the analytic supremum assertion. In dimension three,
+\eqref{approach} and
+Theorem~\ref{anal} require
+$m+3\ge 6j\,10^{-60}/(100\cdot4^{21})$ for these examples.
+More generally a sequence with $s_3\to1/12$ admits no uniform
+type. Uniform exponents do not require uniform bounds for the
+constants in \eqref{sublevel}.
+
+\section{The transition near constant curvature}\label{perturb}
+
+In a polar chart for $g_0$ centered at the origin put
+$x=2\tanh(r/2)\omega$ and
+\[
+ (T,X)=\frac{2(\sinh t,\sinh r\,\omega)}{\cosh t+\cosh r},
+ \qquad \Omega=\frac2{\cosh t+\cosh r}.
+\]
+The identities $T\pm|X|=2\tanh((t\pm r)/2)$ imply
+\[
+ -dT^2+|dX|^2=\Omega^2(-dt^2+dr^2+\sinh^2 r\,d\omega^2).
+\]
+The map is smooth at the center, with $X=x,T=0$ initially.
+Thus $X\cdot\xi\pm T|\xi|$ solve the two eikonal equations.
+In \eqref{fio} for $g_0$ expand the amplitude in a Fourier series
+in the normalized frequency after inserting a larger cutoff.
+The coefficients have summable supremum norms, and the Fourier
+modes translate the input by multiples of $h$. The annular
+estimate in \cite[(7.3)]{O} gives
+\begin{equation}\label{flat}
+ A_p(g_0,N,a)\lesssim N^{\max(0,b_p)}
+       \Lambda^{\min((n-1)(1-2/p),\,2/p)} .
+\end{equation}
+At $p_0$ it gives the same bound on a fixed short interval starting
+at zero. Indeed on $|T|\asymp b\gtrsim h$ the cost is
+$Cb^{1/p_0}\log(2+b/h)^{2/p_0}$ by dilation, and on $|T|\lesssim h$
+one uses an integrable kernel. This argument also gives a bound
+with the time weight $\la T\ra^{-6}$ on the whole line, since
+the weighted dyadic sum converges at infinity. The change of
+variables has bounded Jacobian and inverse on the patches.
+The lower-order terms of the wave operator have been accounted
+for in the amplitudes of Section~\ref{param}.
+
+For a varying metric let $\epsilon=h^\gamma$, reducing to
+$\gamma\le1$ if necessary. By differentiating the Hamilton equations
+and using Gronwall and the inverse function theorem, the phases
+in these coordinates differ from the hyperbolic phases by
+$O(\epsilon)$ in $C^{100(n+1)-2}$ on the unit annulus. For example
+the spatial projection and its inverse have these bounds for the
+difference, and the action integral along the rays has the same
+bounds by the chain rule. After taking out the amplitude as above
+we need only consider on a fixed compact set the integral
+\begin{equation}\label{pert}
+ \int e^{i(X\cdot\xi-T|\xi|+Q(Y,\xi))}\widehat f(\xi)\dd\xi,
+ \quad Y=(T,X),\quad |\xi|\sim h^{-1}.
+\end{equation}
+The sign of time may be reversed. Extend $Q$ by a fixed cutoff
+in $Y$ and homogeneity in $\xi$. Its stated derivative bounds
+on the unit annulus are unchanged up to constants. We work on a
+small cap and at $p=p_0$ until the last interpolation.
+
+\begin{lem}[Translated averages]\label{translated}
+Let $h\le w\le1$. For a finite set of directions $\omega$ in a
+small cap let $A_\omega$ be the normalized indicator of a box
+of half-length $h$ along $\omega$ and transverse radius $w$.
+Suppose $|D_\omega|\le Cw$ and
+$|D_\omega-D_{\omega'}|\le Cw|\omega-\omega'|$. Then
+\[
+ \|\sup_\omega |(A_\omega*f)(\cdot+D_\omega)|\|_n
+ \lesssim(1+\log(w/h))^{2/n}\|f\|_n .
+\]
+\end{lem}
+\begin{proof}
+Scale to $w=1$ and set $\delta=h/w$. Let $U$ be the supremum
+of the unshifted maximal $L^2$ norms for thicknesses
+$\delta\le d\le1$ for this finite direction set. Linearize at
+$\omega(x)$, obtaining $T$. For directions at $x,y$ separated
+by $\alpha$, the kernel of $TT^*$ is at most $C/(d+\alpha)$.
+Indeed in the span of the normals the two widths of the intersection
+are bounded by $Cd$ and $C\min(1,d/\alpha)$, and normalization
+costs $d^{-2}$. Intersection implies
+\[
+ |x-y|\le C,\qquad |(x-y)\cdot\omega(x)|\le C(d+\alpha).
+\]
+The second inequality uses the Lipschitz bound on the translations.
+Split by $d+\alpha\sim2^j d$. Each term is dominated by a fixed
+dilate of an unshifted average of thickness $2^jd$ centered at
+$x$, or a ball average at the last scale. A common dilation leaves
+the maximal norm unchanged. Thus
+$\|T\|_2^2\lesssim(1+\log(1/\delta))(1+U)$.
+First take the supremum for zero translations and solve for $U$.
+Then insert this bound for the translated family. Interpolation
+with $L^\infty$ proves the result.
+\end{proof}
+
+For kernels dominated by sums of the corresponding translated
+averages on common $2^j$ dilates with coefficients $O(2^{-2j})$
+one obtains
+\begin{equation}\label{vector}
+ \left\|\Big(\sum |K_\omega*f_\omega|^2\Big)^{1/2}\right\|_p
+ \lesssim\Lambda^{1/n}
+ \left\|\Big(\sum |f_\omega|^2\Big)^{1/2}\right\|_p .
+\end{equation}
+Indeed use Cauchy--Schwarz in each average, pair the squared sum
+against a unit $L^{(p/2)'}=L^n$ function and move the reflected
+averages to that function. Lemma~\ref{translated} applies also to
+the reversed shifts. The estimate persists with the same weight
+$\la(Y-z)/L\ra^{-M/p}$ on both sides when $L\gtrsim w$, provided
+the kernel decay is increased by $M+2$ orders, since the ratio of
+weights costs $O(2^{jM/p})$.
+
+\subsection{Freezing and angular subdivision}
+Use nested half-open dyadic cubes of side $r$ in the slope variables
+$\xi_i/\xi_n$, $\xi_n>0$. Let $F_{z,\theta}$ be \eqref{pert}
+restricted to such a cube with $Q(Y,\xi)$ replaced by $Q(z,\xi)$.
+With $M=10(n+1)$ put
+\[
+ H_L(Y)=L^{-n-1}\la Y/L\ra^{-M},\qquad m_0(z)=\la z_T\ra^{-6},
+\]
+\[
+ E(L,r)^p=\int m_0(z)\int H_L(Y-z)
+ \Big(\sum_{\theta:\,\text{side }r}|F_{z,\theta}(Y)|^2\Big)^{p/2}
+ \dd Y\dd z .
+\]
+Let $E^0$ denote the expression for $Q=0$. For $h\le L\le1$
+let $r_L$ be the next dyadic size at or above $\sqrt{h/L}$.
+We claim
+\begin{align}
+ E(L,r)&\lesssim\Lambda^{5/p}E(L,r_L)\qquad(r\ge r_L),\label{angular}\\
+ E(L,r_L)&\lesssim\Lambda^{1/n}E(L',r_L)
+ \quad(L\le L'\le1,\ \epsilon L'\lesssim\sqrt{hL}).\label{freeze}
+\end{align}
+
+For \eqref{angular} multiply each child wave by
+$\eta((Y-z)/L-v)$, with $\eta$ Schwartz, bounded away from zero
+in modulus on the unit ball, and with sufficiently small compact
+Fourier support about zero. At unit frequency the thickness is
+$O(h/L)$, and angular enlargement is $O(h/L)$. The precise extra
+input to this argument is \cite[Theorem 1 and Corollary 17]{Tem}
+in dimension $n+1$, with sector thickness comparable to $h/L$,
+exponent $p_0$ and loss $(\log(2+L/h))^{5/p_0}$. It uses the
+critical annular and auxiliary current and energy inputs 4--7
+there. The Hilbert
+coordinates are the parents, a child occupying only the coordinate
+of its parent. Thus the sum in a coordinate is exactly the
+localized parent. For the angular indexing one must keep distinct
+children distinct. Assign each child center to its nearest point
+of a maximal separated net. At most a bounded number map to a
+single point. Use that many colors to make the assignment injective
+on each color, apply the estimate and use the triangle inequality.
+The fixed enlarged sectors allowed there contain the resulting
+supports. When $L/h$ is
+bounded one may simply use the finite sum. Integrating the $p$th
+power against $\la v\ra^{-M}\dd v$ gives the displayed weight,
+since its convolution with $|\eta|^p$ is comparable to itself.
+Integrate next in $z$. This step uses a logarithmic reverse square
+function, stronger than the scalar annular input alone.
+
+For \eqref{freeze} fix $|z-z'|\le L'$ and put $w=h/r_L\asymp
+\sqrt{hL}$. The change from $F_{z',\theta}$ to $F_{z,\theta}$
+is the multiplier with phase $D=Q(z,\cdot)-Q(z',\cdot)$.
+Its derivatives on the unit annulus are bounded by $Cw$.
+At the central direction $\omega$ the translations
+$D_\omega=\nabla D(\omega)$ obey Lemma~\ref{translated}.
+In the coordinates $\xi=h^{-1}(\rho\omega+r_L\zeta)$,
+$\zeta\perp\omega$, $\rho\sim1$, the remainder after removing
+$D_\omega\cdot\xi$ has the requisite derivatives bounded by
+$Cwr_L^2/h\lesssim1$. This follows from homogeneity in the radial
+variable and the transverse Taylor remainder. Insert a smooth
+enlarged cutoff equal to one on the hard cap, and integrate by
+parts $4M$ times. The kernel is bounded by a rapidly decreasing
+function of the translated coordinates at widths $h,w$ with
+normalization $(hw^{n-1})^{-1}$. Apply \eqref{vector}, average
+$z'$ over $B(z,L')$, and interchange the integrals. Use
+$m_0(z)\asymp m_0(z')$ and
+\[
+ (L')^{-n-1}\int_{|z-z'|\le L'}H_L(Y-z)\dd z
+ \lesssim H_{L'}(Y-z').
+\]
+For $|Y-z'|\le2L'$ use total mass and outside use
+$L^{M-n-1}\le(L')^{M-n-1}$. This proves \eqref{freeze}.
+When $\epsilon\lesssim w$ one can instead compare with $Q=0$
+directly at cost $\Lambda^{1/n}$.
+
+Start at $L_0=h/\epsilon$. For $|Y-z|\le c L_0$ the difference
+of the original and frozen phases has bounded derivatives in
+$h\xi$. Its spatial kernel is dominated at the output point by
+$Ch^{-n}\la X/h\ra^{-4M}$. Average over such $z$, using Jensen
+and $h\le L_0$, to bound the desired norm by $CE(L_0,1)$.
+At the other end, after integrating $z$ in $E^0$ the time weight
+is at most $C\la T\ra^{-6}$. Apply the planar angular projection
+estimate \cite[Theorem J, (5.3)]{ADHPR} at fixed time in each
+coordinate pair $(X_i,X_n)$. The hard slope intervals are angular
+intervals in these planes. Their products give exactly the hard
+slope cubes. Fubini and random signs in earlier square sums,
+using the scalar and Hilbert space Khintchine inequalities, give
+the iterated bound with a fixed power of $\Lambda$ since $p<4$.
+The weighted Euclidean estimate following \eqref{flat} now gives
+$E^0(L,r_L)\lesssim\Lambda^{C_n}\|f\|_p$.
+
+From $L_j$ apply \eqref{angular}. If $\sqrt{hL_j}\gtrsim\epsilon$,
+compare to zero phase. Otherwise apply \eqref{freeze} with
+$L_{j+1}=\min(1,\sqrt{hL_j}/\epsilon)$. Before truncation, writing
+$L_j=h^{a_j}$ gives
+\[
+ a_{j+1}=a_j/2-(\gamma-1/2),\qquad
+ a_j=\gamma2^{-j}-(2\gamma-1).
+\]
+There are boundedly many steps when $\gamma>1/2$.
+At $\gamma=1/2$ it takes $O(1+\log\Lambda)$ steps to reach
+$L_j\ge e^{-1}$, which suffices for direct comparison. Each
+step costs at most $C\Lambda^{5/p+1/n}$. This proves
+\eqref{phasebound} at $p_0$. Interpolate with unitarity below
+$p_0$. Above it use the $L^\infty$ cost $O(N^{(n-1)/2})$ obtained
+by subdividing into $\sqrt h$ caps, each with an integrable
+translated kernel by the same Taylor calculation. The power is
+$(n-1)(1-p_0/p)/2=b_p$. This completes Theorem~\ref{counter}.
+
+\section{An even-dimensional interpolation}\label{evproof}
+
+Here is the scalar interpolation behind Theorem~\ref{even}.
+At $r=2+8/(3n+2)$ the single-branch estimate of Schippa
+\cite[Theorem 9.1 and Proposition 9.2, (101)]{Sch} gives
+$s_r\le nd_r-1/r=(n-2)d_r/4$, since the two spatial dilations
+cancel and time contributes $N^{-1/r}$. Interpolate with unitarity.
+At $p_*$ below, interpolate the scalar consequence of
+\cite[Theorem 2.3]{W} for $t>p_*$ with $L^2$ and let $t\downarrow p_*$
+in $s_{p_*}\le d_{p_*}b_t/d_t$. The chord from $r$ to $p_*$
+exceeds the focusing line at $p_+$ by
+\[
+ \frac{d_{p_*}-d_{p_+}}{d_{p_*}-d_r}
+ \left(\frac{n-2}4d_r-b_r\right)=\frac{2}{(n+2)(3n+2)}.
+\]
+We give the argument with the additional density factor.
+
+Take even $n\ge4$, $k_b=n/2+2$, $d=n+1+k_b$, and
+$r=2d/(d-2)=2+8/(3n+2)$. We prove the ball estimate
+\begin{equation}\label{evenball}
+ \|U\|_{L^r(B_R)}
+ \lesssim_\epsilon R^{\alpha+\epsilon}
+     E^{2/r} W^{1-2/r},\quad
+ \alpha=nd_r=1/r+(n-2)d_r/4,
+\end{equation}
+where the density uses the full lattice. The argument uses a single
+broad decomposition at each radius. Use the same packet
+normalization as in Section~\ref{wavepackets}.
+
+First keep only plates meeting a fixed enlargement of the ball.
+Their squared input energy $E_a^2$ is bounded by $CE^2$ and by
+$CR^{n+O(\delta_i)}W^2$, the latter by the $s=1$ tests covering
+the active base boxes. Indeed the variation of the phase gradient
+across the ball at any fixed direction is $O(R)$. The rapidly
+decreasing tail is measured against the density as above.
+Apply Schippa's broad estimate \cite[Theorem 1.2]{Sch} in
+space-time dimension $n+1$ with parameter $k_b$. Localize at
+radius $R$ by subtracting the central phase and dividing its
+increment by $R$ in coordinates $z_0+RZ$. The higher derivatives
+gain powers of $R/\lambda\le1$. The broad contribution on the
+$K^2$ balls, including summation over the nonexceptional caps,
+is bounded by
+\[
+ K^{C_{\epsilon'}}R^{\epsilon'} E_a
+ \lesssim K^{C_{\epsilon'}} R^{\epsilon'+O(\delta_i)+nd_r}
+       E^{2/r}W^{1-2/r}.
+\]
+Here one uses the same active input before the broad partition.
+For smooth cap cutoffs the squared input sum is controlled by
+bounded overlap and the density by Lemma~\ref{selection}.
+
+On each small ball the exceptional caps meet the $K^{-2}$
+neighborhoods of a bounded number of $(k_b-1)$-planes. There
+are $O(K^{k_b-3})$ such caps by the argument of
+Lemma~\ref{planes}. Apply its localized cone inequality at $r$
+and use H\"older for the cap sum. After summation of ball weights
+apply the change of variables preceding \eqref{sumcaps} and
+induct at $R'=R/K^2$ and $\lambda'=\lambda/K^2$. The net norm
+factor is
+\[
+ K^{(k_b-3)d_r+2/r-2(\alpha+\epsilon)+\epsilon'}
+ R^{O(\delta_i)}
+ =K^{-2\epsilon+\epsilon'} R^{O(\delta_i)} .
+\]
+In this induction use the same original chart for all descendants,
+as in \eqref{rescaledphase}. The density comparison there applies
+with $W$ in place of $1$. A smooth angular projection is
+uniformly bounded in the fine cap coordinates and has the same
+Schwartz kernel bounds. Each old packet meets boundedly many
+such projections. The localized cone inequality may be used with
+weights on a fixed multiple of the parent ball because $K^2\ll R$
+makes the Schwartz tail beyond that multiple smaller than any
+fixed negative power of $R$. Fixed multiples in the rescaled balls are
+covered by boundedly many balls of the induction size.
+
+Choose $\epsilon'\ll\epsilon$, then $K\asymp R^\nu$ with
+$\nu C_{\epsilon'}<\epsilon/4$, $\nu<1/1000$, and finally the
+inflation exponent so small that the displayed $O(\delta_i)$
+is below $\nu\epsilon/4$. The broad estimate has spare power
+and the induction coefficient in the narrow estimate is less
+than $1/2$ beyond a fixed radius. Bounded radii use the elementary
+kernel bound after \eqref{density}. This proves
+\eqref{evenball} by induction on the radius, uniformly for
+$R\le\lambda^{1-\epsilon}$ in the normalized class. Only the
+coordinate and density comparisons have been used from the angular
+rescaling argument. The induction supplies the ball estimate here
+without \eqref{densityinput}.
+
+Cover at $R=\lambda^{1-o(1)}$ as in \eqref{near}, decompose the
+input into bounded height layers and restore the original
+variables. The power in the operator norm is
+$\alpha-1/r=(n-2)d_r/4$. Interpolation with $L^2$ proves
+\eqref{low}, sharp over the indicated metrics by
+Section~\ref{metric}. Wang \cite[Theorem 2.3]{W} gives the focusing
+line at the limiting exponent
+\[
+ p_* = 2+\frac8{3n-2-4/(n+1)}.
+\]
+To keep track of the centered density at $p_*$, run Section~\ref{direct} at $P_*=p_*$,
+with radius exponent $A=(n-1)(p_*/2-1)>1$ in place of $4/3$.
+The two induction factors become $J^{-\epsilon}$ and
+$J K^{2-2(A+\epsilon)}$. The remaining cell estimate at $2+4/n$
+is unchanged. Interpolate it with \eqref{evenball} at $r$ applied
+to the same strip and cap, using Lemma~\ref{selection} and
+taking the loss in \eqref{evenball} smaller than $\epsilon/10$.
+With $w=8n/(3n^2+n-6)$ one has
+\[
+ w(2+4/n)+(1-w)r=p_*,\qquad
+ w(3n-1)/(2n)+(1-w)n(r/2-1)=A.
+\]
+Thus the same induction closes. All ingredients of that section
+prior to its last interpolation are independent of parity,
+including the weighted argument at $q$. Normalization and height
+decomposition as above now give $s_{p_*}\le b_{p_*}$.
+Interpolating in $1/p$ between $r$ and $p_*$ gives
+\eqref{evhigh}. In four dimensions the points are
+$(r,s_r)=(18/7,1/18)$ and $(p_*,b_{p_*})=(66/23,7/66)$,
+where the first ordinate denotes the upper bound.
+
+\subsection{A limitation of the scalar bounds}
+To use the argument of Section~\ref{grids} with threshold $R^x$
+at $p=p_+$, elimination of $\mu$ and interpolation with the
+quadratic bound give a power $(x-1/2)(p-2)/2$ relative to $RE^2$.
+Equating this to $p$ times the right side of \eqref{evhigh} gives
+\[
+ x=\frac n4+\frac1{n+2},\qquad
+ \frac{n+1}4-x=\frac{n-2}{4(n+2)} .
+\]
+The proportion of auxiliary labels guaranteed by the count is
+now only of order $R^{2x-(n+1)/2}$. In particular the power cost
+does not disappear as $\kappa\to0$.
+
+For another check normalize the energy to $R^{n/2}$ and put
+$\mu=R^u$, $u=n(n+1)/(4(n+2))$. The three norm exponents in
+the refined, broad and transverse estimates with incidence
+bound $R^{(n+1)/2}$ are respectively
+\[
+ (n-1)/2+u/(n+1),\qquad n/2,\qquad n/2+(n+1)/4-u .
+\]
+They are collinear at reciprocal exponents $1/q,1/r,1/2$,
+where $q=2(n+1)/(n-1)$. For $n=4$ a scalar function of height
+$R^{13/24}$ on volume $R^{15/4}$ has precisely these norm powers
+$5/3,2,29/12$. At $14/5$ its norm power is $79/42$, giving
+$2/21$ after subtracting $5/p$. Its square mass is only a
+fraction $R^{-1/6}$ of the global budget. This example tests the scalar interpolation constraints alone.
+
+\section{Nonlinear solution maps in three dimensions}\label{nonlinear}
+
+Write
+\[
+ W(t)(f,g_1)=\cos(t\Pe)f+\frac{\sin(t\Pe)}{\Pe}g_1 ,
+\]
+using the continuous value at zero. We first work on a fixed
+short interval $[0,T_0]$. On a dyadic annulus of frequency $N$
+the $L^3_{t,x}$ estimate for $W$ has data cost
+\[
+ L_g(N)(\|f_N\|_3+N^{-1}\|g_{1,N}\|_3).
+\]
+The choices of $L_g(N)$ are $C\Lambda^{2/3}$ on the
+hyperbolic metric, $C N^{1/12-c_3(m)}$ on an analytic metric, and $C_\epsilon N^{1/12+\epsilon}$
+on a smooth metric. These follow from \eqref{flat},
+\eqref{strict} and the smooth estimate from \eqref{densityinput}
+by the multiplier bound \eqref{kernel}. Symmetry gives negative times.
+
+\subsection{Two linear estimates}
+For $w=W(t)(f_N,g_{1,N})$ the same bound with a further factor
+$N$ holds for $\partial_t w$. Divide the full interval into
+intervals $J$ of length comparable to $N^{-1}$. The fundamental
+theorem of calculus gives
+\[
+ \sup_J\|w(t)\|_3\le C\big(N^{1/3}\|w\|_{L^3(J\times M)}
+          +N^{-2/3}\|\partial_t w\|_{L^3(J\times M)}\big).
+\]
+Bound each right side by the corresponding full-interval norms,
+take the supremum and interpolate in time. Passage from $L^3_t$
+to $L^d_t$ costs $N^{1/3-1/d}$. Thus the two components of $X_d$
+have the same cost $N^\sigma L_g(N)$ in the displacement.
+For recombination, insert enlarged spectral cutoffs. The random
+signed sums of these smooth dyadic multipliers are uniformly
+bounded on $L^3$ since the symbol at each nonzero spectral parameter
+has bounded overlap and uniform order-zero derivative bounds.
+Equivalently one sums the off-diagonal kernel and its first
+derivatives from \eqref{kernel} and uses the $L^2$ bound in the
+Calder\'on--Zygmund theorem. Duality and Khintchine give square
+function recombination. Minkowski moves $\ell^2$ outside each
+of the space and time norms, whose exponents are at least two.
+Consequently
+\begin{equation}\label{freeX}
+ \|W(\cdot)(f,g_1)\|_{X_d}\lesssim\|(f,g_1)\|_{\DL^{s,\alpha}}
+\end{equation}
+whenever $N^\sigma L_g(N)\lesssim N^s\Lambda^\alpha$.
+
+For the forcing estimate let $\rho=\sigma-2/3$. The annular
+half-wave kernel for the $TT^*$ argument has bound
+$CN^3(1+N|t-s|)^{-1}$. For $N|t-s|\ge1$ this follows from
+stationary phase in two angles as in Lemma~\ref{focus}, retaining
+the power of $|t-s|$ in the Hessian. For shorter times use the
+absolute value. Interpolation with unitarity gives cost
+$CN^{2/3}|t-s|^{-1/3}$ from $L^{3/2}_x$ to $L^3_x$. The
+one-dimensional fractional integration inequality from $L^{6/5}$
+to $L^6$ and the $TT^*$ identity give the half-wave bound
+$CN^{1/3}$ from $L^2_x$ to $L^6_tL^3_x$.
+
+For $(b,c)=(3,\sigma)$ or $(d,a_d)$ let $T\le\min(1,T_0)$.
+If $N\ge1/T$, time H\"older gives
+\[
+ T^{1/b-1/6} N^{c+1/3}\le T^{1/6}N^{\sigma+1/3}.
+\]
+If $N\le1/T$, spatial Bernstein and unitarity give
+$T^{1/b}N^{c+1/2}\le T^{1/6}N^{\sigma+1/3}$. Both follow from
+$c-\sigma=1/b-1/3$. The velocity propagator gains $N^{-1}$.
+Use the low spectral block separately, recombine and translate
+the interval for each source time. Minkowski gives
+\begin{equation}\label{causal}
+ \left\|\int_0^t\frac{\sin((t-s)\Pe)}{\Pe}F(s)\dd s\right\|_{X_d}
+ \lesssim T^{1/6}\|F\|_{L^1([0,T];H^\rho)} .
+\end{equation}
+In particular the estimate has been obtained on the causal
+triangle itself.
+
+\subsection{Products and the derivative at the origin}
+In the cubic case $W^{5/12,3}\subset L^{36/7}$ and three factors
+belong to $L^{12/7}\subset H^{-1/4}$ by dual Sobolev embedding.
+In the quintic case
+\[
+ a_5=89/120,\quad \rho=5/24,\qquad
+ W^{a_5,3}\subset L^{360/31}\cap W^{5/24,45/7}.
+\]
+Here $1/3-a_5/3=31/360$ and $1/3-(a_5-\rho)/3=7/45$.
+Put the derivative on one factor using \cite[Theorem 1]{GO}.
+The other four factors use $L^{360/31}$ and
+$4(31/360)+7/45=1/2$. All intermediate exponents in the
+two-factor iteration exceed one. Localization in charts with
+enlarged cutoffs is valid since the coordinate Bessel potential
+norms and the spectral ones are equivalent by the order-zero
+parametrix. Time H\"older gives in both cases
+\begin{equation}\label{product}
+ \left\|\prod_{i=1}^d u_i\right\|_{L^1H^\rho}
+       \lesssim\prod_{i=1}^d\|u_i\|_{X_d}.
+\end{equation}
+
+For the flat scaling $u_\lambda=\lambda^\beta u(\lambda t,\lambda x)$,
+$\beta=2/(d-1)$, both homogeneous solution norms have exponent
+$\theta=\beta+\sigma-4/3=\beta+a_d-1-1/d$. The values are
+$1/12$ and $1/24$, respectively. The source exponent
+$d\beta+\rho-5/2=d\theta$, and $(d-1)\theta=1/6$, in agreement
+with \eqref{causal}.
+
+On the ball of radius twice the free norm, \eqref{causal} and
+\eqref{product} make the Duhamel map a contraction if
+$C d T^{1/6}$ times the radius to power $d-1$ is sufficiently
+small. This gives a fixed interval near zero and a data-dependent
+one for arbitrary finite norm data. The derivative of the fixed
+point equation in the solution variable is invertible there by
+a Neumann series. Its nonlinear part is a continuous polynomial,
+so the implicit function theorem gives real analyticity.
+Uniqueness among $X_d$ solutions follows by the same difference
+bound on short subintervals starting at the last common time.
+
+The solution agrees with the classical flow for smooth data on
+its whole interval of construction. Indeed, for every positive
+even integer $j$,
+\[
+ \|u^d\|_{L^1H^{j+\rho}}\lesssim_j
+ \|u\|_{X_d}^{d-1}\|D_g^j u\|_{X_d}.
+\]
+For the cubic apply the chart Leibniz rule to $D_g^j(u^3)$ and
+place each factor in $L^{36/7}$. A factor with $i$ derivatives
+uses interpolation with fraction $i/j$ of the higher norm.
+For the quintic use the fractional product estimate at order
+$j+\rho$ with one $W^{j+\rho,45/7}$ factor and four $L^{360/31}$
+factors. The same time exponents as in \eqref{product} apply.
+Commute $D_g^j$ through \eqref{causal}. On a short subinterval
+the higher norm term is absorbed using the finite lower norm.
+The wave energy bound with the displayed source controls the
+next Cauchy data in $H^{1+j+\rho}\times H^{j+\rho}$.
+Applied first up to the classical lifespan, this bound on finitely
+many subintervals permits continuation. Uniqueness in $X_d$
+identifies the two solutions throughout.
+
+Conversely, on each smooth real data ray the derivative at zero
+is $W$. A $C^1$ extension forces \eqref{freeX}. Take real and
+imaginary parts of the pair
+\[
+ (D_g^{-\sigma}\psi(\Pe/N)f,
+       -i\Pe D_g^{-\sigma}\psi(\Pe/N)f).
+\]
+The first $X_d$ norm controls the original half-wave at input cost $CN^{s-\sigma}\Lambda^\alpha
+\|f\|_3$. Section~\ref{metric} and Lemma~\ref{focus}
+therefore give the two infima in Theorem~\ref{nlw}.
+
+\section{Radial data and interactions of shells}\label{shells}
+
+The Euclidean focusing and radial logarithms are in
+\cite[Proposition 8.1, Theorem B.1 and Proposition B.2]{O}.
+Here both Cauchy data enter the true wave in a hyperbolic ball.
+Take compactly supported radial data in a hyperbolic ball with
+a fixed positive margin to the edge of a normal chart. Work at
+times sufficiently short for finite propagation in this chart.
+Writing $S(r)=\sinh r$, the odd extension of $v=S u$ solves
+\begin{equation}\label{oned}
+ v_{tt}-v_{rr}=-v.
+\end{equation}
+
+\begin{lem}\label{rad}
+The linear estimate \eqref{freeX} holds for these data with
+$s=\sigma,\alpha=1/3$. For the $L^3_{t,x}$ target alone it holds
+with $s=0,\alpha=1/3$.
+\end{lem}
+\begin{proof}
+First take smooth radial data $f_*,g_*=-\Delta_g H_*$ supported
+in the chart, with $H_*$ also supported there, satisfying
+\begin{equation}\label{radnorm}
+ \|f_*\|_3+N^{-1}\|\nabla f_*\|_3+N\|H_*\|_3+
+     \|\nabla H_*\|_3+N^{-1}\|g_*\|_3\le A .
+\end{equation}
+Let $F=S f_*$ and $J=S H_*$, extended oddly. In the measure
+$dr$ on the line we obtain
+\[
+ \|F\|_3\lesssim A,\quad \|F'\|_3\lesssim NA,\qquad
+ \|J\|_3\lesssim N^{-1}A,\quad \|J'\|_3\lesssim A .
+\]
+For the terms with $S'$ use
+$\int_0^\infty |f_*|^3dr\le27\int_0^\infty r^3|f_*'|^3dr$
+by integration by parts and H\"older, and $r^3\lesssim S^2$
+on the chart. The same argument applies to $H_*$. The even
+compactly supported function
+$G(r)=-J'(r)-\int_r^\infty J(s)\dd s$ satisfies $G'=Sg_*$.
+In particular $\|G\|_3\lesssim A$ and $\|G'\|_3\lesssim NA$.
+This is where the single annular factor $N^{-1}$ on the initial
+velocity in the data norm enters.
+
+The zero-potential solution is
+\[
+ v^0(t,r)=\tfrac12\big((F+G)(t+r)-(F+G)(t-r)\big).
+\]
+Translation bounds $\sup_t\|v^0(t,\cdot)\|_3$ by $CA$.
+Together with the derivative estimate it gives
+$\|v^0(\cdot,r)\|_{L^3_t}\lesssim A\min(1,Nr)$.
+The one-dimensional sine
+kernel has $L^1$ norm equal to the elapsed time. Taking $T^2/2<1/2$
+in \eqref{oned} gives $\sup_t\|v(t,\cdot)\|_3\lesssim A$.
+By oddness the integral over a source interval can be compared
+with its reflection. Their symmetric difference has length at most
+$4r$. Hence $|v-v^0|\lesssim Tr^{2/3}A$. It follows that
+\[
+ \int_0^T\int |u|^3\dd V_g\dd t
+ \lesssim A^3\int_0^{C_0} \big(\min(1,Nr)^3+r^2\big)\frac{dr}{r}
+ \lesssim A^3\log(2+N).
+\]
+
+For the closed manifold take even annular multipliers
+$D_g^\sigma\Delta_j$ on displacement and
+$\Pe^{-2}D_g^\sigma\Delta_j$ on velocity to construct $H_*$.
+Truncate their cosine representations in time by the same smooth
+cutoff equal to one near zero and supported inside a quarter of
+the margin. Finite propagation preserves radiality and compact
+support in the enlarged ball. By integration by parts in the
+cosine representation the removed multipliers are bounded by
+$C_{B,b}N^{-B}(1+|\lambda|)^{-b}$ for any fixed $B,b$, including
+after applying $\Pe^2$ to the second. Indeed the rescaled Fourier
+transforms are Schwartz and the removed time variables stay away
+from zero. Before truncation \eqref{kernel} gives the derivative
+cost $N$ per order. We can thus take in \eqref{radnorm}
+\[
+ A=C N^\sigma(\|\widetilde\Delta_j f\|_3+
+ N^{-1}\|\widetilde\Delta_j g_1\|_3)+C_B N^{-B}\|(f,g_1)\|_{H^{-b}\times H^{-b}}
+\]
+with a fixed enlargement and sufficiently large fixed $b$.
+The same argument applied to $(g_1,\Delta_g f)$ costs one further
+power $N$ for the time derivative. The smooth tails are summable.
+Use the time interpolation and recombination of
+Section~\ref{nonlinear}, or take $\sigma=0$ for the scalar estimate.
+This proves the lemma by closure.
+\end{proof}
+
+\subsection{A matching shell}
+Fix $r_0=T/2$ and $F\in C^\infty_c((-1,1))$ equal to one on
+$[-1/4,1/4]$, with $0\le F\le1$. Take
+\[
+ f=\frac{F(N(r-r_0))}{\sinh r},\qquad
+ g_1=\frac{N F'(N(r-r_0))}{\sinh r}.
+\]
+The free one-dimensional solution is
+$F(N(t+r-r_0))-F(N(t-r-r_0))$. The potential term has supremum
+at most $(T^2/2)\sup|v|$, so by shortening $T$ its effect is less
+than $1/2$. On $2/N<r<T/8$ and $|t+r-r_0|\le 1/(4N)$,
+$|v|\ge1/2$. The integral in polar coordinates gives
+$\|u\|_3^3\gtrsim_T N^{-1}\log N$.
+
+For $R=2^j\le N$ the identity
+$g_1=\diver(f\partial_r)-\coth(r) f$ holds with coefficients
+extended smoothly near the shell. Integrating \eqref{kernel} and
+its first derivative over the shell gives
+\[
+ \|\Delta_j f\|_3+R^{-1}\|\Delta_j g_1\|_3\lesssim_T R^{2/3}/N.
+\]
+Indeed the two-dimensional area at distance $O(1/R)$ contributes
+$O(R^{-2})$, the thickness contributes $O(1/N)$, and arbitrary
+decay in $R|r-r_0|$ remains. For $R>N$ move powers of
+$-\Delta_g$ onto the data to get $C_bN^{-1/3}(N/R)^{2b}$.
+Geometric summation therefore bounds the data in $\DL^{0,\alpha}$
+by $C_T N^{-1/3}\Lambda^\alpha$ for each fixed real $\alpha$.
+For $\sigma>0$ apply $D_g^{-\sigma}$ to both entries and truncate
+its cosine representation as in Lemma~\ref{rad}. The removed
+part is smoothing, as seen by summing the annular tail estimates.
+Its contribution is $O(N^{-1})$ in any fixed smooth norm, using
+$\|f\|_1=O(N^{-1})$ and the divergence formula for $g_1$.
+This keeps radial support and the lower bound. Differentiating
+the nonlinear map at zero proves the necessity of $\alpha\ge1/3$.
+Lemma~\ref{rad} and \eqref{causal}--\eqref{product} prove radial
+sufficiency, completing Theorem~\ref{nlw}.
+
+\subsection{Different centers}
+Here is a class of superpositions for which arbitrary growth in
+the number of centers does not increase the logarithmic power.
+Take $20a$ smaller than the injectivity radius and centers $x_i$
+in a ball of radius $a/10$. Let $r_i=d_g(x,x_i)$, $t_i\in[a,2a]$,
+$\Delta=N^{-1}\ll a$. Use any finite number of data pairs
+\[
+ (f_i,g_i)=\frac{(F_i(r_i),F_i'(r_i))}{\sinh r_i},\qquad
+ F_i(s)=A_i\varphi_i((s-t_i)/\Delta),
+\]
+where $A_i\ge0$, $\varphi_i$ is smooth supported in $(-1,1)$
+and $|\varphi_i|+|\varphi_i'|\le1$.
+Set $H_i=\{|r_i-t_i|\le10\Delta\}$, $L=\|\sum_i\ind_{H_i}\|_\infty$.
+
+\begin{prop}\label{shellprop}
+For independent symmetric signs on $0\le t\le3a$,
+\[
+ \E\Big\|\sum_i\varepsilon_i W(t)(f_i,g_i)\Big\|_3^3
+ \le C_a L\Delta\log(2/\Delta)\sum_i A_i^3 .
+\]
+If $|t_i-t_j|>d_g(x_i,x_j)+2\Delta$ for $i\ne j$, the bound holds
+for every choice of signs with $L$ replaced by one.
+\end{prop}
+\begin{proof}
+First solve the shifted equation with operator
+$\partial_t^2-\Delta_g-1$. The solution is
+$[F_i(t+r_i)-F_i(t-r_i)]/\sinh r_i$. Use cancellation for
+$r_i<\Delta$ to bound its modulus by $C_a(V_i^++V_i^-)$ with
+\[
+ V_i^\pm=\frac{A_i}{r_i+\Delta}
+           \ind_{\{|t-t_i\pm r_i|\le\Delta\}}.
+\]
+Use the triangle inequality in the sign-index square sum to
+separate the two propagation branches. For either fixed branch,
+writing $d=d_g(x_i,x_j)$, we claim
+\[
+ \iint V_i^2 V_j\lesssim_a A_i^2 A_j\log(2/\Delta)
+   \frac{\Delta^2}{d+\Delta}\ind_{\{|t_i-t_j|\le d+2\Delta\}}.
+\]
+The indicator follows from $|r_i-r_j|\le d$. For $d\le\Delta$
+use H\"older and the individual cubic integrals in polar
+coordinates. Otherwise the hyperbolic cosine rule changes the
+polar angle into $r_j$ with integrated volume element
+\[
+ 2\pi\frac{\sinh r_i\sinh r_j}{\sinh d}\dd r_i\dd r_j,
+ \qquad |r_i-r_j|\le d\le r_i+r_j .
+\]
+The time intersection has length at most $2\Delta$ and for fixed
+$r_i$ the range of $r_j$ has length at most $4\Delta$. The remaining
+integral is bounded by a constant times
+$\int_0^{6a}(r_i+\Delta)^{-1}dr_i$, proving the claim.
+
+When the indicator is one,
+$|H_i\cap H_j|\gtrsim_a\Delta^2/(d+\Delta)$. For $d\le\Delta$
+use a full shell of width $\Delta$. Otherwise take
+$|r_i-t_i|\le\Delta$ and intersect $[r_i-d,r_i+d]$ with
+$[t_j-10\Delta,t_j+10\Delta]$. The intersection contains an interval
+of length $\Delta$, and $r_i+r_j>d$ there. Apply the same volume
+formula. Khintchine, followed by
+$(\sum V_i^2)^{3/2}\le\sum_{i,j}V_i^2 V_j$ on each branch,
+now gives the result by $3 A_i^2 A_j\le 2A_i^3+A_j^3$ and
+$\sum_j|H_i\cap H_j|\le L |H_i|$. Under the separation condition
+at most one term on each branch is present.
+
+Finally the true wave solves the shifted problem with additional
+source equal to minus the true wave. The shifted velocity kernel
+is spherical probability average times $\sinh s$, by the radial
+mean equation and multiplication by $\sinh s$. It descends from
+the cover, is symmetric and preserves constants after division
+by $\sinh s$. Its $L^3$ operator norm is at most $\sinh s$.
+Young's inequality in time costs $\cosh(3a)-1<1/2$ for small $a$.
+Absorb this term before taking expectations.
+\end{proof}
+
+If $\int|\varphi_i|^3\ge c>0$, Jensen gives
+$\E\|\sum\varepsilon_i f_i\|_3^3\gtrsim_{a,c}\Delta\sum A_i^3$.
+The logarithmic weight can also be detected in the data. A smooth
+projection below $\eta N$ has output supremum $O_a(\eta A_i)$
+by the shell area bound and $L^1$ norm $O_a(\Delta A_i)$. The
+part above $CN$ has $L^3$ norm $O_a(C^{-1}\Delta^{1/3}A_i)$
+by moving one derivative onto the input in the annular kernels.
+Thus a fixed number of middle blocks carry a fixed fraction of
+the cubic mass, first taking $\eta$ small and $C$ large.
+Jensen on each block and the domination of the $\ell^3$ norm
+by the $\ell^2$ norm give
+\[
+ \E\Big\|\sum_i\varepsilon_i(f_i,g_i)\Big\|_{\DL^{0,1/3}}^3
+ \gtrsim_{a,c}\Delta\log(2/\Delta)\sum_i A_i^3.
+\]
+
+\section{Open problems}
+Can the space-time distribution
+of the transverse cover exclude the scalar configuration in Section~\ref{evproof}? For a fixed analytic metric in odd dimensions one may ask
+for the optimal dependence of the gain on the type, or for
+geometric hypotheses that give the focusing line throughout.
+At constant curvature in dimension three the unrestricted
+logarithmic threshold still lies between $1/3$ and $2/3$.
+Proposition~\ref{shellprop} leaves open the effect of coherent
+superposition with many overlapping initial shells. At the varying
+metric threshold $\gamma=1/2$ it is also open in this argument
+whether a fixed power of the logarithm suffices.
+
+\section*{Contributions}
+AI systems wrote the manuscript. Haozun Huang understood parts of the
+argument and helped choose the overall research direction. Multiple
+AI agents reviewed successive drafts, and scripts checked selected
+calculations.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ADHPR}
+N. Accomazzo, F. Di Plinio, P. Hagelstein, I. Parissis and L. Roncal,
+\emph{Directional square functions}, 2022, \arx{2004.06509v2}.
+\bibitem{Ball}
+F. Ballesta-Yag\"ue, J. Hickman, C. Li, H. Roy and Y. Xi,
+\emph{Oscillatory integral operators of arbitrary signature:
+beyond the universal estimates}, 2026, \arx{2611.26265v2}.
+\bibitem{BPR}
+S. Basu, R. Pollack and M.-F. Roy, \emph{Algorithms in Real
+Algebraic Geometry}, second edition, \href{https://doi.org/10.1007/3-540-33099-2}{Springer, Berlin, 2006}.
+\bibitem{BHS}
+D. Beltran, J. Hickman and C. D. Sogge, \emph{Variable coefficient
+Wolff-type inequalities and sharp local smoothing estimates for
+wave equations on manifolds}, 2019, \arx{1801.06910v2}.
+\bibitem{BD}
+J. Bourgain and C. Demeter, \emph{The proof of the $\ell^2$
+decoupling conjecture}, \href{https://doi.org/10.4007/annals.2015.182.1.9}{Ann. of Math. (2) 182 (2015), 351--389}, \arx{1403.5335v3}.
+\bibitem{Chen}
+M. Chen, S. Gan, S. Guo, J. Hickman, M. Iliopoulou and J. Wright,
+\emph{Oscillatory integral operators and variable Schr\"odinger
+propagators: beyond the universal estimates}, 2025, \arx{2407.06980v2}.
+\bibitem{DGG}
+S. Dai, L. Gong and S. Guo, \emph{The (local) geometry of oscillatory
+integrals on manifolds: dimension three}, 2026, \arx{2606.12927v1}.
+\bibitem{Du}
+J. Du, \emph{A fraction dimensional Kakeya compression},
+2026, \arx{2610.05404v1}.
+\bibitem{G}
+S. Gan, D. He, X. Li and S. Wu, \emph{On local smoothing estimates
+for wave equations}, 2026, \arx{2502.05973v2}.
+\bibitem{GO}
+L. Grafakos and S. Oh, \emph{The Kato--Ponce inequality},
+2013, \arx{1303.5144v1}.
+\bibitem{LRSY}
+N. Liu, J. Rozendaal, L. Song and L. Yan, \emph{Local smoothing and
+Hardy spaces for Fourier integral operators on manifolds},
+2023, \arx{2211.10521v2}.
+\bibitem{MS}
+W. P. Minicozzi II and C. D. Sogge, \emph{Negative results for
+Nikodym maximal functions and related oscillatory integrals in
+curved space}, 1999, \arx{math/9912202v1}.
+\bibitem{O}
+OpenAI, \emph{Local smoothing for the Euclidean wave equation},
+\href{https://github.com/openai/math/tree/42907c9e999cc00d6abe7a50bfc1023250edd1b9/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026}{25 October 2026 version}.
+\bibitem{Sch}
+R. Schippa, \emph{Oscillatory integral operators with homogeneous
+phase functions}, \href{https://doi.org/10.1007/s11854-023-0320-1}{J. Anal. Math.
+154 (2024), 1--67}, \arx{2109.14040v3}.
+\bibitem{SXX}
+C. D. Sogge, Y. Xi and H. Xu, \emph{On instability of the Nikodym
+maximal function bounds over Riemannian manifolds}, 2017, \arx{1705.02183v1}.
+\bibitem{Tem}
+F. Temur, \emph{The square function estimates for cones in arbitrary
+dimensions and elliptic quadrics}, 2026, \arx{2611.07085v1}.
+\bibitem{W}
+X. Wang, \emph{Wave packet density in local smoothing:
+refinements and limitations}, 2026, \arx{2609.34675v7}.
+\bibitem{WY}
+Y. Wang and L. Yan, \emph{Local smoothing estimates for the wave
+equation on hyperbolic spaces}, 2026, \arx{2612.07316v1}.
+\bibitem{Zw}
+M. Zworski, \emph{Semiclassical Analysis}, Graduate Studies in
+Mathematics 138, American Mathematical Society, 2012,
+\href{https://api.crossref.org/works/10.1090/gsm/138}{doi:10.1090/gsm/138}.
+\end{thebibliography}
+\end{document}

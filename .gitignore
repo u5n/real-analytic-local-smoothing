@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.tmp
+main.aux
+main.log
+main.out
+main.pdf
+main.xdv
+.build/

@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: Please cite the accompanying manuscript when using these calculations.
+title: Verification code for Local smoothing for the wave equation on real-analytic manifolds and sharp
+  compression in negative curvature
+type: software
+authors:
+- family-names: Huang
+  given-names: Haozun
+  orcid: https://orcid.org/0009-0001-3656-0400
+version: 1.0.0
+license: MIT
+keywords:
+- local smoothing
+- wave equation on closed manifolds
+- fixed real-analytic metrics
+- odd dimension
+- negative curvature
+- geodesic flow
+- Sogge's local smoothing problem
+- nonlinear wave equations
+abstract: Local smoothing for fixed real-analytic metrics in odd dimensions and sharp compression near
+  closed hyperbolic metrics.
+preferred-citation:
+  type: unpublished
+  title: Local smoothing for the wave equation on real-analytic manifolds and sharp compression in negative
+    curvature
+  authors:
+  - family-names: Huang
+    given-names: Haozun
+    orcid: https://orcid.org/0009-0001-3656-0400
+  year: 2026
+  version: 1.0.0
+  license: CC-BY-4.0
+  url: https://github.com/u5n/real-analytic-local-smoothing/tree/v1.0.0
+repository-code: https://github.com/u5n/real-analytic-local-smoothing
